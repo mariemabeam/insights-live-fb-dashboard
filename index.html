@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>SC Market Insights Dashboard — กลุ่มอวดบ้านกันนะ (ปี 2569)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-2: #1E293B;
+      --gold: #C89B3C;
+      --gold-soft: #FDF6E7;
+      --gold-border: #E8D5A7;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border: #E2E8F0;
+      --green: #047857;
+      --green-bg: #ECFDF5;
+      --green-border: #A7F3D0;
+      --red: #B91C1C;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --blue: #1D4ED8;
+      --blue-bg: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --purple: #6D28D9;
+      --purple-bg: #F5F3FF;
+      --purple-border: #DDD6FE;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-Screen Executive Portal Gate (Layer 1: Tabs 1-5) */
+    .portal-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(circle at top right, #1E293B 0%, #0F172A 62%, #090D16 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(30, 41, 59, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 155, 60, 0.45);
+      border-top: 4px solid var(--gold);
+      border-radius: 18px;
+      padding: 32px 28px;
+      color: #F8FAFC;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .portal-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(200, 155, 60, 0.14);
+      border: 1px solid rgba(200, 155, 60, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .portal-card h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .portal-card p {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+
+    .portal-input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .portal-input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .portal-input:focus {
+      border-color: var(--gold);
+    }
+
+    .portal-btn-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .portal-btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #D4A84B 0%, #B88928 100%);
+      color: #0F172A;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .portal-btn-submit:hover {
+      opacity: 0.92;
+    }
+
+    .portal-error {
+      display: none;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FCA5A5;
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+
+    .portal-lock-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(200, 155, 60, 0.14);
+      color: #FDE68A;
+      border: 1px solid rgba(200, 155, 60, 0.4);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .portal-lock-btn:hover {
+      background: rgba(200, 155, 60, 0.26);
+      color: #FFFFFF;
+    }
+
+    .header-lock-btn {
+      background: var(--navy);
+      color: #FDE68A;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .header-lock-btn:hover {
+      background: var(--navy-2);
+    }
+
+    /* Main App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      background: var(--navy);
+      color: #F8FAFC;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: #FFFFFF;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: #94A3B8;
+      margin: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(200, 155, 60, 0.24), rgba(200, 155, 60, 0.1));
+      color: #FFFFFF;
+      border: 1px solid rgba(200, 155, 60, 0.45);
+      font-weight: 600;
+    }
+
+    .nav-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .nav-num {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.5;
+    }
+
+    .sidebar-foot strong {
+      color: #E2E8F0;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px 48px;
+      max-width: 1360px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .page-header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .source-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .scope-banner {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 13px;
+      color: #5C430B;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-live { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .badge-pdf { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .badge-context { background: var(--gold-soft); color: #8A6513; border: 1px solid var(--gold-border); }
+    .badge-pos { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .badge-neg { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-neutral { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grids & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card {
+      border-top: 3px solid var(--gold);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .insight-card h3 {
+      margin: 8px 0 8px;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .insight-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Filter Pills & Controls */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .pill.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      font-weight: 600;
+    }
+
+    .search-input, .select-input {
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input { min-width: 240px; flex: 1; }
+    .search-input:focus, .select-input:focus { border-color: var(--gold); }
+
+    /* Bar Chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bar-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-val {
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--navy);
+    }
+
+    /* Quote / Feedback List */
+    .feedback-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feedback-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .feedback-item.pos { border-left: 4px solid var(--green); }
+    .feedback-item.neg { border-left: 4px solid var(--red); }
+
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .feedback-quote {
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 6px 0;
+    }
+
+    .feedback-meta {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: #F8FAFC; }
+
+    /* H2H Box */
+    .h2h-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .h2h-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .h2h-col h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .bullet-list li { margin-bottom: 6px; }
+
+    .tiebreaker-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 13.5px;
+      color: #6B4E0E;
+    }
+
+    /* Demand Segment Bars */
+    .seg-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seg-row {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .seg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .seg-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Method Note Box */
+    .method-card {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(200, 155, 60, 0.4);
+      box-shadow: var(--shadow);
+    }
+
+    .method-card h3 {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      color: var(--gold);
+    }
+
+    .method-card p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+      line-height: 1.65;
+    }
+
+    .method-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Layer 2 Lock Screen (Tab 6) */
+    .lock-wrap {
+      max-width: 460px;
+      margin: 36px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .lock-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .pw-row {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0 10px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--navy-2); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      z-index: 9999;
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 14px 16px;
+        gap: 12px;
+      }
+      .brand-box { padding-bottom: 10px; }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-btn {
+        width: auto;
+        white-space: nowrap;
+        padding: 8px 12px;
+      }
+      .sidebar-foot { display: none; }
+      .main { padding: 18px 16px 36px; }
+      .grid-2, .grid-3, .h2h-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 130px 1fr 40px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LAYER 1: PORTAL GATE (TABS 1-5: pinlovework666) -->
+  <div id="portalGate" class="portal-gate">
+    <div class="portal-card">
+      <div class="portal-badge">Confidential • Executive Portal 2569</div>
+      <h2>SC Market Insights Dashboard</h2>
+      <p>กรุณากรอกรหัสผ่านเพื่อเข้าสู่ระบบวิเคราะห์ข้อมูลตลาดและเสียงผู้ซื้อจริงจากกลุ่ม "อวดบ้านกันนะ" (ปี 2569)</p>
+      <div class="portal-input-group">
+        <input type="password" id="portalPwInput" class="portal-input" placeholder="กรอกรหัสผ่านเข้าใช้งาน..." onkeydown="if(event.key==='Enter') unlockPortal()" />
+        <button type="button" id="portalToggleBtn" class="portal-btn-toggle" onclick="togglePortalPw()">แสดง</button>
+      </div>
+      <button type="button" class="portal-btn-submit" onclick="unlockPortal()">🔓 เข้าสู่แดชบอร์ด</button>
+      <div id="portalPwError" class="portal-error">รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบและลองใหม่อีกครั้ง</div>
+      <div style="margin-top:18px;font-size:11.5px;color:#94A3B8;">Protected Workspace • Curated by <strong style="color:#E2E8F0;">mariemabeam</strong></div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="app-shell" id="appShell" style="display:none;">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-eyebrow">FB Group Intelligence • 2569</div>
+        <h2 class="brand-title">SC Market Insights</h2>
+        <p class="brand-sub">กลุ่ม "อวดบ้านกันนะ" (2.1M สมาชิก)</p>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button type="button" class="nav-btn active" data-view="overview" onclick="switchTab('overview')"><span class="nav-num">1</span>ภาพรวม &amp; อินไซด์สำคัญ</button>
+        <button type="button" class="nav-btn" data-view="sc-deep" onclick="switchTab('sc-deep')"><span class="nav-num">2</span>เจาะลึก SC (บวก/ลบ)</button>
+        <button type="button" class="nav-btn" data-view="competitors" onclick="switchTab('competitors')"><span class="nav-num">3</span>เทียบคู่แข่ง Head-to-Head</button>
+        <button type="button" class="nav-btn" data-view="demand" onclick="switchTab('demand')"><span class="nav-num">4</span>ดีมานด์ ทำเล &amp; Pain Points</button>
+        <button type="button" class="nav-btn" data-view="voc" onclick="switchTab('voc')"><span class="nav-num">5</span>คลังเสียงลูกบ้านจริง (VoC)</button>
+        <button type="button" class="nav-btn" data-view="seo" onclick="switchTab('seo')"><span class="nav-num">6</span><span id="seoNavText">🔒 คลังกลยุทธ์ SEO &amp; GEO</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>แหล่งข้อมูล &amp; ระเบียบวิธีวิจัย (ปี 2569)</strong>
+        • <span style="color:#93C5FD">Live FB Group</span>: <strong>Antigravity</strong> (AI Computer-Use Agent ค้นหาและอ่านคอมเมนต์ตาม Prompt มีข้อจำกัดด้าน Token)<br/>
+        • <span style="color:#D8B4FE">Dataset 140 หน้า</span>: รวบรวม คัดกรอง และสังเคราะห์เชิงคุณภาพจากเอกสารฐานข้อมูลรวม 140 หน้า<br/>
+        • <span style="color:#FCD34D">Market Context</span>: บริบทตลาด &amp; Cross-platform<br/>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.1);color:#CBD5E1;">Curated by <strong>mariemabeam</strong></div>
+        <button type="button" class="portal-lock-btn" onclick="lockPortal()">🔒 ล็อกหน้าจอแดชบอร์ด</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1>วิเคราะห์ตลาดอสังหาฯ &amp; โอกาส SEO จากอินไซด์</h1>
+          <p>เก็บข้อมูลกลุ่ม FB "อวดบ้านกันนะ" (Antigravity Live Computer-Use Agent + Dataset จากการเก็บข้อมูลแบบ Manaul 140 หน้า) เฉพาะโพสบนกลุ่มปี 2569 และบริบทตลาด Cross-Platform</p>
+        </div>
+        <div class="source-legend">
+          <span class="badge badge-live">Computer-Use Agent (Antigravity)</span>
+          <span class="badge badge-pdf">Dataset 140 หน้า (เก็บเฉพาะปี 2569)</span>
+          <span class="badge badge-context">Market Context Note</span>
+          <button type="button" class="header-lock-btn" onclick="lockPortal()">🔒 ล็อกหน้าจอแดชบอร์ด</button>
+        </div>
+      </header>
+
+      <div class="scope-banner">
+        <div><strong>ขอบเขตชุดข้อมูล (Data Scope):</strong> เก็บข้อมูลจากกลุ่ม Facebook <strong>"อวดบ้านกันนะ"</strong> ทั้งหมดในแดชบอร์ดนี้เป็นข้อมูลที่รวบรวม<strong>เฉพาะปี 2569 (ช่วง 1 Jan - 5 Dec 2026) จาก Scope prompt คำสั่งเวลาคนพูดถึงโครงการของ Sc ในแง่ต่าง ๆ และคู่แข่ง ว่าไงบ้าง เราโดนเทียบกับเจ้าไหน คู่แข่งในตลาด โดนพูดถึงว่ายังไง ทำเลไหน segment ไหน ที่เห็นได้จากการถามหาบ้าน ดีมานเยอะ และอื่น ๆ จากกลุ่ม FB อวดบ้านกันนะ</strong> เท่านั้น</div>
+        <span class="badge badge-neutral">Total Merged Records: 55+ Insights &amp; Quotes</span>
+      </div>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">แหล่งข้อมูลหลัก (เฉพาะปี 2569)</div>
+            <div class="kpi-value">2.1M สมาชิก</div>
+            <div class="kpi-sub">กลุ่มสาธารณะ "อวดบ้านกันนะ"</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">ขอบเขตข้อมูลที่เก็บตัวอย่างและวิเคราะห์รวม</div>
+            <div class="kpi-value">ไฟล์ PDF 4 ชุด + Antigravity Live Computer-Use Agent</div>
+            <div class="kpi-sub">Dataset จากการเก็บข้อมูลแบบ Manaul 140 หน้า + Antigravity Live Computer-Use Agent เข้าไปเก็บข้อมูลกว่า 100+ เธรดบนกลุ่ม</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">คู่แข่งที่ถูกเทียบตรง</div>
+            <div class="kpi-value">7+ แบรนด์หลัก</div>
+            <div class="kpi-sub">Sansiri, AP, LH, Supalai, Pruksa, QH, CPN</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">ตัวตัดสินใจอันดับต้น</div>
+            <div class="kpi-value">5 ปัจจัยหลัก</div>
+            <div class="kpi-sub">ทำเล/รถติด • น้ำไม่ท่วม • อิฐมวลเบา • นิติ/เพื่อนบ้าน • ทุนเทา</div>
+          </div>
+        </div>
+
+        <div class="method-card">
+          <h3>ระเบียบวิธีรวบรวมและสังเคราะห์ข้อมูล (Research Methodology &amp; Data Synthesis)</h3>
+          <p>ผสานการทำงานระหว่าง <strong>Automated Exploratory Scan (Antigravity AI Agent)</strong> — ที่สั่งการควบคุมหน้าจอคอมพิวเตอร์เสมือนผู้ใช้งานจริงเพื่อค้นหาคีย์เวิร์ดแบรนด์ เปิดอ่านกระทู้ และเลื่อนเก็บคอมเมนต์ตาม Prompt (ภายใต้ข้อจำกัดด้าน Token Window) — เข้ากับ <strong>Dataset 140 หน้า (เฉพาะข้อมูลปี 2569)</strong> ที่ผ่านกระบวนการรวบรวม คัดกรอง ตรวจสอบความเชื่อมโยงรายคอมเมนต์ และสังเคราะห์เชิงคุณภาพอย่างละเอียดจนได้อินไซด์ที่น่าจะเป็นประโยชน์</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card insight-card">
+            <span class="badge badge-live">Live FB Group</span> <span class="badge badge-context">Market Context</span>
+            <h3>1. Privacy Paradox ของ Grand Bangkok Boulevard</h3>
+            <p>เมื่อค้นหากลุ่มคำว่า <strong>"แกรนด์ บางกอก"</strong>, <strong>"grand bangkok"</strong> และคีย์เวิร์ดที่เกี่ยวข้องในกลุ่ม เจอเพียง <strong>1 โพสต์ตรง ๆ (2 reactions)</strong> ซึ่งมาจากทั้ง<strong>ข้อจำกัดด้าน Token ของเครื่องมือ Antigravity</strong> และ<strong>พฤติกรรมผู้ซื้อระดับ 30M+</strong> ของ SC ที่มักเป็นดารา/นักธุรกิจที่เน้นความเป็นส่วนตัวสูง (เช่น เคสคนดังอย่างเจมิไนซื้อบ้านหรูย่านปิ่นเกล้า-บรมฯ แต่ออกรายการก็ไม่เปิดชื่อโครงการ) ต่างจากฝั่ง Luxury ของ Sansiri ที่ลูกบ้านมักแชร์อวดบ้านในโซเชียลมากกว่า</p>
+          </div>
+          <div class="card insight-card">
+            <span class="badge badge-live">Live FB Group</span> <span class="badge badge-pdf">Dataset 140 หน้า</span>
+            <h3>2. จุดแข็งที่คู่แข่งยอมรับ: อิฐมวลเบา, Defect น้อย &amp; แอป RueJai</h3>
+            <p>ในระดับ <strong>Bangkok Boulevard (BB)</strong> ลูกบ้านและวิศวกรตรวจบ้านชมตรงกันเรื่อง<strong>โครงสร้างอิฐมวลเบา</strong> (<em>"บางกอกบูเลอวาร์ดครับ บ้านก่ออิฐมวลเบา ชนะทุกตรง ยกเว้นราคา"</em>) งานก่อสร้างเนี้ยบแก้น้อย ระบบ Smart Home / Smart Gate และบริการหลังการขายผ่านแอป <strong>RueJai</strong> ที่มีส่วนกลางโทรติดตามประเมินงานซ่อม แม้หลังส่งมอบนิติแล้ว</p>
+          </div>
+          <div class="card insight-card">
+            <span class="badge badge-live">Live FB Group</span> <span class="badge badge-pdf">Dataset 140 หน้า</span>
+            <h3>3. ความได้เปรียบเรื่อง "น้ำไม่ท่วม" &amp; ความปลอดภัยจากทุนเทา</h3>
+            <p>หลังเหตุการณ์น้ำท่วม ผู้ซื้อถามหาโครงการรอดน้ำท่วมหนักมาก โครงการของ SC เช่น <strong>BB งามวงศ์วาน, BB เวสต์เกต, BB ติวานนท์-รังสิต, เวนิวฟอร์ม บางนา-ศรีวารี, เวนิว รังสิต และ V Compound รังสิต/บางนา</strong> ได้รับการยืนยันจากลูกบ้านจริงว่ารอดน้ำท่วม พร้อมระบบเตรียมปั๊มน้ำสแตนด์บาย และได้อานิสงส์เชิงภาพลักษณ์เรื่องสังคมที่สงบ ปลอดภัยจากกระแสข่าวบ้านนอมินี/ทุนจีนเทาที่กระทบคู่แข่งบางค่าย</p>
+          </div>
+          <div class="card insight-card">
+            <span class="badge badge-live">Live FB Group</span> <span class="badge badge-pdf">Dataset 140 หน้า</span>
+            <h3>4. แง่ลบ &amp; จุดเสียดทานที่ต้องอุดช่องโหว่</h3>
+            <p>SC ถูกติเรื่อง <strong>ราคาสูงกว่า AP หลายล้าน</strong>, <strong>ตัวบ้านโล่งกว่า LH</strong> และถูกทักว่านับพื้นที่จอดรถ/ซักล้างรวมในตร.ม., ประกันโครงสร้าง 5 ปี (เทียบศุภาลัย 10 ปี), <strong>ค่าฟิตเนส 50 บ./ครั้ง</strong> หลังส่งมอบนิติ, งานครัว/ตู้เสื้อผ้าของ Pave เล็ก, เคสน้ำซึมขอบหน้าต่างพรีแคส (V Comp บางนา-ศรีนครินทร์) และฝั่ง Mass อย่าง <strong>COBE รัชดา-พระราม 9</strong> โดนคอมเมนต์ตรง ๆ เรื่องนิติว่า <em>"ไม่เลิศ"</em> เมื่อเทียบกับ LPN</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>เปรียบเทียบจุดแข็ง-จุดอ่อนเชิงคุณภาพตามเสียงในกลุ่ม (Qualitative Score 1–10)</span>
+            <div class="filter-bar" style="margin:0" id="metricPills">
+              <button type="button" class="pill active" data-metric="structure" onclick="selectMetric('structure', this)">โครงสร้าง &amp; วัสดุ</button>
+              <button type="button" class="pill" data-metric="juristic" onclick="selectMetric('juristic', this)">นิติ &amp; หลังการขาย</button>
+              <button type="button" class="pill" data-metric="parking" onclick="selectMetric('parking', this)">คุมจอดรถ &amp; สังคม</button>
+              <button type="button" class="pill" data-metric="flood" onclick="selectMetric('flood', this)">ความมั่นใจเรื่องน้ำท่วม</button>
+              <button type="button" class="pill" data-metric="value" onclick="selectMetric('value', this)">พื้นที่ &amp; ความคุ้มราคา</button>
+            </div>
+          </div>
+          <div id="benchmarkChart"></div>
+          <p style="font-size:12px; color:var(--text-light); margin:10px 0 0;">*คะแนนเชิงคุณภาพสังเคราะห์จากสัดส่วนคำชมและคำตำหนิในกลุ่ม "อวดบ้านกันนะ" ปี 2569 (ผสานข้อมูล Antigravity + Dataset 140 หน้า) เพื่อเห็นภาพเปรียบเทียบระหว่างแบรนด์</p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SC DEEP DIVE -->
+      <section class="view" id="view-sc-deep">
+        <div class="filter-bar" id="scLineFilters">
+          <button type="button" class="pill active" data-line="all" onclick="selectScLine('all', this)">ทั้งหมด</button>
+          <button type="button" class="pill" data-line="gbb" onclick="selectScLine('gbb', this)">Grand Bangkok Boulevard (30M+)</button>
+          <button type="button" class="pill" data-line="bb" onclick="selectScLine('bb', this)">Bangkok Boulevard (10–25M)</button>
+          <button type="button" class="pill" data-line="venue" onclick="selectScLine('venue', this)">Venue / V Compound / Pave (5–10M)</button>
+          <button type="button" class="pill" data-line="cobe" onclick="selectScLine('cobe', this)">COBE (Condo / Mass)</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">
+              <span>จุดแข็งที่ลูกบ้านชม (Positive)</span>
+              <span class="badge badge-pos" id="scPosCount">0 รายการ</span>
+            </div>
+            <div class="feedback-list" id="scPosList"></div>
+          </div>
+          <div class="card">
+            <div class="section-title">
+              <span>เสียงบ่น &amp; จุดเสียดทาน (Negative / Friction)</span>
+              <span class="badge badge-neg" id="scNegCount">0 รายการ</span>
+            </div>
+            <div class="feedback-list" id="scNegList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: COMPETITORS HEAD-TO-HEAD -->
+      <section class="view" id="view-competitors">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="section-title">
+            <span>เลือกคู่แข่งเพื่อเทียบกับ SC แบบตัวต่อตัว</span>
+          </div>
+          <div class="filter-bar" id="compPills"></div>
+          <div id="h2hDetail"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>แบรนด์ / โครงการที่ถูกพูดถึง</th>
+                <th>ระดับราคาหลัก</th>
+                <th>จุดแข็งที่คนเลือก</th>
+                <th>จุดอ่อน / เสียงบ่นในกลุ่ม</th>
+                <th>เวลาเทียบกับ SC</th>
+              </tr>
+            </thead>
+            <tbody id="compMatrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 4: DEMAND, ZONES & PAIN POINTS -->
+      <section class="view" id="view-demand">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>สัดส่วนดีมานด์ตามงบประมาณ (จากโพสต์หาบ้านจริง ปี 2569)</span></div>
+            <div class="seg-card" id="budgetSegments"></div>
+          </div>
+          <div class="card">
+            <div class="section-title"><span>5 ปัจจัยชี้ขาด &amp; Pain Points ของคนหาบ้าน</span></div>
+            <div class="feedback-list">
+              <div class="feedback-item neg">
+                <div class="feedback-head">
+                  <span class="feedback-title">1. น้ำท่วม (ตัวกรองแรกหลังเหตุการณ์น้ำท่วม)</span>
+                  <span class="badge badge-neg">High Impact</span>
+                </div>
+                <div class="feedback-quote">คนย้ายถิ่นหรือหาบ้านใหม่ถามตรง ๆ เรื่องน้ำท่วมถนนหน้าโครงการและระดับดิน โซนที่โดนเตือนหนัก: <strong>สุขาภิบาล 5 / วัชรพล, พัฒนาชนบท 3 (จุดต่ำ), งามวงศ์วาน/ดอนเมืองบางโครงการ, คลองรังสิต (น้ำประปาเหลืองหลังท่วม)</strong></div>
+              </div>
+              <div class="feedback-item pos">
+                <div class="feedback-head">
+                  <span class="feedback-title">2. เพื่อนบ้าน &amp; การจอดรถบนถนนหมู่บ้าน</span>
+                  <span class="badge badge-warn">1.9K คอมเมนต์</span>
+                </div>
+                <div class="feedback-quote">ปัญหาใหญ่สุดในหมู่บ้าน Mass คือจอดรถขวางหน้าบ้าน/ถนนแคบ โครงการที่ได้คำชมคือที่ปรับเงินจริง (เช่น <strong>AP Pleno Town 500 บ./คืน, Supalai พัทยาล็อกล้อ, Prebuilt</strong>) หรือถนนกว้าง 3–4 เลน ส่วน <strong>V Compound / Pave</strong> ลูกบ้านชมว่าไม่ค่อยจอดหน้าบ้าน และสังคมสงบ</div>
+              </div>
+              <div class="feedback-item pos">
+                <div class="feedback-head">
+                  <span class="feedback-title">3. นิติบุคคล (ตัวแปรสำคัญหลังขายหมด)</span>
+                  <span class="badge badge-live">371 คอมเมนต์</span>
+                </div>
+                <div class="feedback-quote"><strong>Sansiri (Plus Property)</strong> ครองแชมป์คำชมในเธรดนิติ (144 likes) ตามด้วย LH และ SC ฝั่งบ้านแนวราบ แต่ <strong>AP</strong> เสียงแตกสุดขั้ว (ทั้งชม Moden และด่าหนัก 60 likes ถึงขั้นเคยลงชื่อถอดนิติ) ส่วน SC ฝั่งคอนโด/Mass อย่าง <strong>COBE รัชดา-พระราม 9</strong> โดนติเรื่องนิติ</div>
+              </div>
+              <div class="feedback-item neg">
+                <div class="feedback-head">
+                  <span class="feedback-title">4. ความกังวลข่าว "ทุนจีนเทา / นอมินีบ้านหรู"</span>
+                  <span class="badge badge-pdf">Dataset 140 หน้า</span>
+                </div>
+                <div class="feedback-quote">มีคอมเมนต์จากลูกบ้านในกลุ่มระบุตรง ๆ ว่า <strong>Sansiri หลังใหญ่ ๆ เริ่มมีคนจีนมาอยู่และมีข่าวจีนเทาโดนจับ</strong> ทำให้กลุ่มครอบครัวและผู้ซื้อระดับบนหันมาให้ความสำคัญกับระบบคัดกรองคนเข้า-ออกและความเป็นส่วนตัวแบบ SC มากขึ้น</div>
+              </div>
+              <div class="feedback-item pos">
+                <div class="feedback-head">
+                  <span class="feedback-title">5. เดินทางทำงาน + โรงเรียนลูก + ของกินรอบโครงการ</span>
+                  <span class="badge badge-context">Lifestyle Pull</span>
+                </div>
+                <div class="feedback-quote">คนยอมทิ้งแบรนด์ที่ชอบถ้าต้อง <em>"ใช้ชีวิตบนรถ"</em> โฟกัสทำเลใกล้ทางด่วน/BTS ใกล้โรงเรียนดัง (<strong>DBS, สาธิตพัฒนา</strong>) และรอบโครงการมีร้านอาหาร คาเฟ่ ห้าง หาของกินง่าย เช่น โซน <strong>สาย 2–สาย 4</strong> ที่มีร้านดังอย่าง <strong>เหมย หมึกเป็นซาซิมิ</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>สำรวจทำเลยอดฮิต &amp; สถานะน้ำท่วมจากเสียงลูกบ้าน</span>
+            <div class="filter-bar" style="margin:0" id="zoneFilters">
+              <button type="button" class="pill active" data-flood="all" onclick="selectZoneFlood('all', this)">ทุกทำเล</button>
+              <button type="button" class="pill" data-flood="safe" onclick="selectZoneFlood('safe', this)">โซน/โครงการรอดน้ำท่วม</button>
+              <button type="button" class="pill" data-flood="risk" onclick="selectZoneFlood('risk', this)">โซนมีจุดเสี่ยง/ต้องเช็ก</button>
+            </div>
+          </div>
+          <div class="grid-3" id="zoneGrid" style="margin-bottom:0;"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: VOICE OF CUSTOMER EXPLORER -->
+      <section class="view" id="view-voc">
+        <div class="card" style="margin-bottom:18px;">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <input type="text" class="search-input" id="vocSearch" oninput="renderVoc()" placeholder="ค้นหาชื่อโครงการ ทำเล คำพูด เช่น อิฐมวลเบา, นิติ, น้ำท่วม, จีนเทา, สาย 4..." />
+            <select class="select-input" id="vocBrand" onchange="renderVoc()">
+              <option value="all">ทุกแบรนด์</option>
+              <option value="SC">SC</option>
+              <option value="Sansiri">Sansiri</option>
+              <option value="AP">AP</option>
+              <option value="LH">Land &amp; Houses</option>
+              <option value="Supalai">Supalai</option>
+              <option value="Pruksa">Pruksa</option>
+              <option value="QH">Q House</option>
+              <option value="Other">อื่น ๆ (Britania/Prebuilt/CPN/พิมนารา)</option>
+            </select>
+            <select class="select-input" id="vocSentiment" onchange="renderVoc()">
+              <option value="all">ทุก Sentiment</option>
+              <option value="pos">แง่บวก (Praise)</option>
+              <option value="neg">แง่ลบ / ข้อควรระวัง (Critique)</option>
+              <option value="cmp">เปรียบเทียบ (Compare)</option>
+              <option value="ask">โพสต์หาบ้าน (Demand)</option>
+            </select>
+            <select class="select-input" id="vocSource" onchange="renderVoc()">
+              <option value="all">ทุกแหล่งที่มา</option>
+              <option value="Live FB Group">Antigravity</option>
+              <option value="Dataset 140 หน้า">Dataset 140 หน้า (ปี 2569)</option>
+              <option value="Market Context">Market Context Note</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;" id="vocCount"></div>
+        <div class="grid-2" id="vocGrid"></div>
+      </section>
+
+      <!-- VIEW 6: SEO & GEO STRATEGY (LAYER 2 PASSWORD PROTECTED: pinloveall56) -->
+      <section class="view" id="view-seo">
+        <div id="seoLockBox" class="lock-wrap">
+          <div class="lock-icon">🔒</div>
+          <h3 style="margin:0 0 6px; font-size:18px; color:var(--navy);">คลังกลยุทธ์ SEO &amp; GEO (จำกัดสิทธิ์เข้าถึง)</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--text-muted);">กรุณากรอกรหัสผ่านเพื่อเปิดดูแผนคอนเทนต์ Target Keywords และ AEO Prompt Bank ของ SC</p>
+          <div class="pw-row">
+            <input type="password" class="search-input" id="seoPwInput" onkeydown="if(event.key==='Enter') tryUnlock()" placeholder="กรอกรหัสผ่าน..." style="min-width:0;" />
+            <button type="button" class="btn-outline" id="togglePwBtn" onclick="togglePasswordVisibility()">แสดง</button>
+            <button type="button" class="btn-primary" id="unlockSeoBtn" onclick="tryUnlock()">ปลดล็อก</button>
+          </div>
+          <div id="seoPwError" style="display:none; color:var(--red); font-size:12.5px; font-weight:600; margin-top:6px;">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</div>
+        </div>
+
+        <div id="seoUnlockedContent" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <span class="badge badge-pos">🔓 ปลดล็อกคลังกลยุทธ์แล้ว</span>
+            <button type="button" class="btn-outline" id="relockSeoBtn" onclick="setUnlocked(false)">🔒 ล็อกอีกครั้ง</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <span class="badge badge-pos">Pillar 1 • ปิดช่องว่างรีวิว</span>
+              <h3 style="margin:10px 0 6px; font-size:16px;">VS &amp; Comparison Hub</h3>
+              <p style="font-size:13.5px; color:var(--text-muted); margin:0;">แก้ pain point ที่คนหาบ้านบ่นว่า <em>"หารีวิว Bangkok Boulevard ไม่ค่อยเจอ"</em> ด้วยหน้าเทียบตรงจุด: <strong>BB vs เศรษฐสิริ</strong>, <strong>BB vs มัณฑนา</strong>, และ <strong>อิฐมวลเบา vs Precast</strong></p>
+            </div>
+            <div class="card">
+              <span class="badge badge-live">Pillar 2 • กินทราฟฟิกกังวลน้ำท่วม &amp; ความปลอดภัย</span>
+              <h3 style="margin:10px 0 6px; font-size:16px;">Flood-Free &amp; Privacy Authority</h3>
+              <p style="font-size:13.5px; color:var(--text-muted); margin:0;">สร้าง Landing Page / บทความเชิงวิศวกรรม: ระดับความสูงถมดิน ระบบระบายน้ำ และหลักฐานโครงการ SC ที่รอดน้ำท่วมจริงในโซน <strong>งามวงศ์วาน, เวสต์เกต, บางนา, รังสิต</strong> รวมถึงมาตรฐานความปลอดภัย Smart Gate</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-context">Pillar 3 • Lifestyle &amp; School Pull</span>
+              <h3 style="margin:10px 0 6px; font-size:16px;">School, Commute &amp; Food Guides</h3>
+              <p style="font-size:13.5px; color:var(--text-muted); margin:0;">จับคีย์เวิร์ดชีวิตประจำวัน: บ้านใกล้โรงเรียนดัง (<strong>DBS, สาธิตพัฒนา</strong>), ระยะเวลาออกซอยชั่วโมงเร่งด่วน และลายแทงร้านดังรอบโครงการ (เช่น โซน <strong>สาย 2–สาย 4</strong>)</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span>SEO &amp; GEO Content Backlog (จัดลำดับตาม High-Intent Search)</span>
+              <div class="filter-bar" style="margin:0" id="seoFilters">
+                <button type="button" class="pill active" data-funnel="all" onclick="selectSeoFunnel('all', this)">ทั้งหมด</button>
+                <button type="button" class="pill" data-funnel="BOFU" onclick="selectSeoFunnel('BOFU', this)">BOFU (พร้อมซื้อ/เทียบแบรนด์)</button>
+                <button type="button" class="pill" data-funnel="MOFU" onclick="selectSeoFunnel('MOFU', this)">MOFU (เลือกทำเล/สเปก)</button>
+                <button type="button" class="pill" data-funnel="TOFU" onclick="selectSeoFunnel('TOFU', this)">TOFU (ไลฟ์สไตล์/ความรู้)</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="box-shadow:none;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Priority</th>
+                    <th>Funnel</th>
+                    <th>หัวข้อคอนเทนต์แนะนำ (H1 / GEO Angle)</th>
+                    <th>Target Keywords</th>
+                    <th>อินไซด์จากกลุ่มที่เอามาต่อยอด</th>
+                    <th>AEO Prompt</th>
+                  </tr>
+                </thead>
+                <tbody id="seoBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="copyToast" class="copy-toast">คัดลอกข้อความเรียบร้อยแล้ว</div>
+
+  <script>
+    // 1. Benchmark Data
+    var benchmarkMetrics = {
+      structure: [
+        { name: 'SC (BB / Venue)', score: 8.8, color: '#C89B3C', note: 'BB อิฐมวลเบา + วิศวกรตรวจบ้านชม' },
+        { name: 'Land & Houses', score: 8.7, color: '#0F172A', note: 'Tostem/Windsor งานเรียบร้อย' },
+        { name: 'Supalai', score: 7.6, color: '#475569', note: 'โครงสร้างนิ่ง ผนังเงียบ ประกัน 10 ปี' },
+        { name: 'Sansiri', score: 7.4, color: '#334155', note: 'สวยแต่ Precast มีเคสรั่วซึม' },
+        { name: 'AP Thailand', score: 6.2, color: '#64748B', note: 'QC เหวี่ยงตามผู้รับเหมา' },
+        { name: 'Pruksa', score: 4.5, color: '#B91C1C', note: 'เจอเสียงเตือนเรื่องฐานราก/QC' }
+      ],
+      juristic: [
+        { name: 'Sansiri (Plus)', score: 9.2, color: '#047857', note: 'ครองแชมป์ 144 likes เธรดนิติ' },
+        { name: 'Land & Houses', score: 8.9, color: '#0F172A', note: 'หลังการขาย 5 ดาว เข้าซ่อมไว' },
+        { name: 'SC (บ้านแนวราบ)', score: 8.3, color: '#C89B3C', note: 'แนวราบชมดี + แอป RueJai แต่ COBE โดนติ' },
+        { name: 'Q House', score: 7.5, color: '#475569', note: 'บริการดีในกลุ่มบ้านใหญ่' },
+        { name: 'AP Thailand', score: 5.5, color: '#B45309', note: 'เสียงแตกสุดขั้ว Moden ดี vs บางที่โดนถอด' },
+        { name: 'Pruksa', score: 4.2, color: '#B91C1C', note: 'ถูกเตือนซ้ำเรื่องดูแลหลังขาย' }
+      ],
+      parking: [
+        { name: 'Sansiri', score: 8.5, color: '#047857', note: 'ปรับจอดถนนรายวันชัดเจน' },
+        { name: 'SC (V Comp / BB)', score: 8.2, color: '#C89B3C', note: 'Smart Gate เข้ม สังคมสงบไม่จอดขวาง' },
+        { name: 'AP (โครงการใหม่)', score: 7.8, color: '#334155', note: 'คุมผ่านแอป/ปรับ 500 บ.ต่อคืน' },
+        { name: 'Supalai', score: 5.6, color: '#64748B', note: 'โครงการเก่าจอดเยอะ ยกเว้นพัทยา' },
+        { name: 'Land & Houses', score: 5.4, color: '#B45309', note: 'โดนติว่าไม่กล้าปรับ ปล่อยตามจิตสำนึก' },
+        { name: 'Q House', score: 5.3, color: '#B45309', note: 'คุมจอดถนนไม่เข้มงวด' }
+      ],
+      flood: [
+        { name: 'SC', score: 8.8, color: '#C89B3C', note: 'BB งามวงศ์วาน/เวสต์เกต/เวนิว/V Comp รอดน้ำท่วม' },
+        { name: 'Land & Houses', score: 8.2, color: '#0F172A', note: 'มัณฑนา/ชัยพฤกษ์ 3 ในหมู่บ้านแห้ง' },
+        { name: 'Supalai', score: 7.0, color: '#475569', note: 'ทำเลถนนใหญ่หลายจุดรอด' },
+        { name: 'Sansiri', score: 6.4, color: '#B45309', note: 'อ่อนนุชเฝ้าดี แต่งามวงศ์วาน/ดอนเมืองท่วม' },
+        { name: 'AP Thailand', score: 5.8, color: '#B91C1C', note: 'จุดต่ำพัฒนาชนบท 3 & วัชรพลมีน้ำขัง' },
+        { name: 'Pruksa', score: 5.5, color: '#64748B', note: 'ต้องเช็กทำเลรายจุด' }
+      ],
+      value: [
+        { name: 'Supalai', score: 9.0, color: '#047857', note: 'พื้นที่ใช้สอยคุ้มสุดต่อบาท' },
+        { name: 'AP Thailand', score: 8.6, color: '#334155', note: 'ส่วนลดแรง ทำเลเยอะสุดในตลาด' },
+        { name: 'SC', score: 7.3, color: '#C89B3C', note: 'พื้นที่ในบ้านใหญ่กว่า LH แต่ราคาแรงกว่า AP' },
+        { name: 'Sansiri', score: 6.8, color: '#475569', note: 'ราคาขายไปไกลสุด แต่ได้ส่วนกลางสวย' },
+        { name: 'Land & Houses', score: 6.2, color: '#B45309', note: 'บ้านหลังเล็กสุดเทียบราคา 15–20M' },
+        { name: 'Pruksa', score: 7.5, color: '#64748B', note: 'ได้บ้านใหญ่ในงบประหยัด แต่เสี่ยง QC' }
+      ]
+    };
+
+    // 2. SC Deep Dive
+    var scData = [
+      { line: 'bb', type: 'pos', badge: 'Live FB Group', title: 'อิฐมวลเบาชนะทุกตรงในกลุ่ม BB', quote: '"บางกอกบูเลอวาร์ดครับ บ้านก่ออิฐมวลเบา ชนะทุกตรง ยกเว้นราคา" — Busayamas Ying (สอดคล้องกับ Waraporn Saohong ที่ชม BB สาย 4 ว่าก่ออิฐมวลเบา ทุบต่อเติมอนาคตได้)', meta: 'Bangkok Boulevard • เปรียบเทียบกับโครงการ Precast' },
+      { line: 'bb', type: 'pos', badge: 'Live FB Group', title: 'งานก่อสร้างเนี้ยบ วิศวกรตรวจบ้านชม', quote: '"บ้านสร้างดี ค่อนข้างเนี้ยบเลยค่ะ วิศวกรตรวจบ้านยังชมเลยค่ะ ว่างานแก้น้อยมาก" — biibiibii (และ Siribangon ยืนยันตรวจรอบสองมีแก้นิดหน่อย ไม่มี Defect ใหญ่)', meta: 'SC • ความพึงพอใจหลังส่งมอบ' },
+      { line: 'bb', type: 'pos', badge: 'Dataset 140 หน้า', title: 'ระบบ Smart Home / Smart Gate & แอป RueJai', quote: 'Araya & Aam Aamie ชมระบบ Smart Home ที่ค่ายอื่นไม่มี; Arm Socute ชมพนักงานเรียกลูกบ้านว่า "คุณท่าน"; Supalert & Phacharamai ชมแอปแจ้งซ่อม RueJai ที่ส่วนกลางโทรติดตามผลแม้โอนนิติแล้ว', meta: 'SC • บริการหลังการขาย & เทคโนโลยีในบ้าน' },
+      { line: 'bb', type: 'pos', badge: 'Live FB Group', title: 'BB งามวงศ์วาน, เวสต์เกต & ติวานนท์-รังสิต รอดน้ำท่วม', quote: 'BB งามวงศ์วาน: "No 3 รอดนะคะ ไม่มีน้ำมาใกล้เลย" (Luckana & Chompoo S. Supitcha) ขณะที่หมู่บ้านใกล้เคียงน้ำเข้าโครงการ; Rissanee ยืนยัน BB ติวานนท์-รังสิต แห้งสนิททั้งในโครงการและถนนหลัก', meta: 'โซนงามวงศ์วาน / เวสต์เกต / ติวานนท์' },
+      { line: 'bb', type: 'pos', badge: 'Live FB Group', title: 'พื้นที่ในบ้านใหญ่กว่า LH ในงบ 15–20M', quote: 'เทียบ Mantana 16.5M กับ BB Signature 19.9M และเทียบกับพฤกษ์ลดา ศาลายา ผู้ซื้อจริงยืนยัน SC ให้ตัวบ้านและฟังก์ชันภายในใหญ่กว่า และโครงการติดถนนใหญ่เข้าออกได้ 2 ทาง', meta: 'ราชพฤกษ์ / สาทร-ปิ่นเกล้า / ศาลายา' },
+      { line: 'bb', type: 'pos', badge: 'Dataset 140 หน้า', title: 'จองช่วงออกบูธได้ส่วนลด & ของแถมคุ้มกว่าหน้าโครงการ', quote: 'Pod Klankhrueawan, PurpleRaccoon และ Passionate Beet ยืนยันตรงกันว่าจอง SC ในงานอีเวนต์/ออกบูธใหญ่ได้ Voucher และเครื่องใช้ไฟฟ้าเพิ่มเยอะกว่าจองปกติ', meta: 'โปรโมชัน & กลยุทธ์การปิดการขาย' },
+      { line: 'venue', type: 'pos', badge: 'Live FB Group', title: 'V Compound / Pave สังคมสงบ ไม่ค่อยจอดหน้าบ้าน', quote: '"เพื่อนบ้านดีมากๆ สงบมากค่ะ ตอนนี้ชวนเพื่อนมาซื้ออยู่ด้วยกันอีกหลังแล้ว" — Nhamaob Ananya / "ไม่ค่อยมีรถจอดหน้าบ้านคะ" — เอมี่ / Thanathas ชมระบบท่อน้ำ Slope กันน้ำย้อนเข้าตัวบ้าน', meta: 'รังสิต-วิภาวดี / 345 • 42 คอมเมนต์' },
+      { line: 'venue', type: 'pos', badge: 'Live FB Group', title: 'เวนิวฟอร์ม บางนา & V Compound รอดน้ำท่วม 100%', quote: '"เวนิวฟอร์มบางนาไม่ท่วมครับ" (Thitiwat, 12 likes), Pray Suthipong แชร์รูปอัปเดตระดับน้ำ 21:01 น. ของ V Compound พร้อมเครื่องสูบน้ำสำรอง และ Mild ยืนยันลูกบ้าน SC 100% รอดน้ำท่วม', meta: 'บางนา-ศรีวารี / รังสิต' },
+      { line: 'venue', type: 'pos', badge: 'Live FB Group', title: 'Venue Portrait Westgate อยู่มาปีกว่าไม่เจอ Defect วัสดุ', quote: 'ลูกบ้านจริง (Pim-orn) รีวิวว่าหมู่บ้านสงบ เพื่อนบ้านน่ารัก ของกินรอบโครงการหาง่าย และวัสดุไม่มีปัญหา', meta: 'เวสต์เกต / บางใหญ่' },
+      { line: 'gbb', type: 'pos', badge: 'Market Context', title: 'ความเป็นส่วนตัวสูง ดารา/คนดังเลือกอยู่เงียบ ๆ', quote: 'ลูกบ้านระดับ 30M+ มักไม่แชร์ชื่อโครงการออกสื่อ (เช่น เคสเจมิไน ดาราซีรีส์วายชื่อดังซื้อ GBB ปิ่นเกล้า-บรมฯ ออกรายการยูทูปก็งดเอ่ยชื่อโครงการเพื่อรักษา Privacy) ดึงดูดกลุ่มครอบครัวที่หนีความวุ่นวาย', meta: 'Grand Bangkok Boulevard • ปิ่นเกล้า-บรมฯ / แจ้งวัฒนะ' },
+
+      { line: 'gbb', type: 'neg', badge: 'Live FB Group', title: 'รีวิวและเสียงพูดถึงในกลุ่มน้อยมาก (Low Organic Buzz)', quote: 'ค้นหากลุ่มคำ "แกรนด์ บางกอก" และ "grand bangkok" เจอเพียง 1 โพสต์ตรง ๆ (2 reactions) เทียบ GBB แจ้งวัฒนะ-ราชพฤกษ์ กับ ดอนเมือง-แจ้งวัฒนะ เนื่องจากราคา 30M+ พฤติกรรมลูกบ้านเน้น Privacy และข้อจำกัด Token ของเครื่องมือเก็บข้อมูล', meta: 'Grand Bangkok Boulevard • ช่องว่างข้อมูลในกลุ่ม Mass' },
+      { line: 'bb', type: 'neg', badge: 'Live FB Group', title: 'ราคาสูงกว่า AP หลายล้าน & บ้านส่งมอบโล่งกว่า LH', quote: '"แพงกว่าหลัก(หลาย)ล้าน" (เทียบ The City) และ "SC บูที่เคยดู จะไม่ค่อยมีอะไรให้ น่าจะเน้นให้ไปแต่งเอง" (Story House.N) + Thagoon ทักว่านับพื้นที่จอดรถ/ซักล้างรวมในตร.ม. + Aam Aamie เทียบประกันโครงสร้าง 5 ปี (ศุภาลัย 10 ปี)', meta: 'Story House.N / Thagoon / Aam Aamie' },
+      { line: 'bb', type: 'neg', badge: 'Live FB Group', title: 'ส่วนลดแกว่งแรงช่วงปิดไตรมาส & จุดเฝ้าระวังทำเล', quote: 'แปลงมุม/กลางท้ายไตรมาสลดได้ถึง 20–30% จนคนซื้อรอบ Presale รู้สึกเสียเปรียบ (Joshua Tanticharoen); เตือน BB เวสต์เกต เรื่องก่อสร้างทางยกระดับในอนาคต (温赞龙), BB บรม-สาย 4 เรื่องเสียงลานจัดงาน/รถติดโรงงาน (Patcharin & Aam Aamie) และ BB รามอินทรา 109 รถติดซอยพระยาสุเรนทร์ 30', meta: 'Den Nuttaphol / Patcharin / 温赞龙 / Kanchana' },
+      { line: 'bb', type: 'neg', badge: 'Live FB Group', title: 'เตือนให้ตรวจระบบชักโครก/ท่อ & ทะเบียนบ้านปริมณฑล', quote: 'ลูกบ้าน SC (Kae NĀm Sai) แนะนำให้เช็กซีลชักโครกและท่อระบายน้ำก่อนโอน, Opor Nakhrab ติว่าส่วนกลางไม่เด่นเท่า LH, และ Zhen Nii เตือนโซนสาย 4 ว่าทะเบียนบ้านเป็นนครปฐม', meta: 'Kae NĀm Sai / Opor Nakhrab / Zhen Nii' },
+      { line: 'venue', type: 'neg', badge: 'Live FB Group', title: 'ครัวเล็ก, ค่าฟิตเนส 50 บ., ซอยลึก & เคสน้ำซึมพรีแคส', quote: 'Pave รังสิต-วิภาวดี: "ซื้อเพฟต้องต่อเติมอีกเยอะค่ะ ครัวที่เป็นปัญหา(เล็ก)" (Pimpraphat), Nattapon ติหน้าโครงการมีโกดังเช่า, Khet Tawan ถามเรื่องค่าฟิตเนส 50 บ./ครั้งหลังตั้งนิติ; Poy Kanyakan เตือน V Comp บางนา-ศรีนครินทร์ ผนังพรีแคสน้ำซึมขอบหน้าต่างตอนอายุบ้าน 2 ปี; Wiwat Rianarong บ่นคิวช่าง Venue นนทบุรีรอนาน', meta: 'รังสิต / บางนา-ศรีนครินทร์ / นนทบุรี' },
+      { line: 'cobe', type: 'neg', badge: 'Live FB Group', title: 'COBE รัชดา-พระราม 9 โดนติเรื่องนิติเทียบ LPN', quote: '"LPN เพลส รัชดา พระราม 9 เลิศ / SC Asset Cobe รัชดา พระราม 9 ไม่เลิศ ค่ะ" — Tiyanun (6 likes ในเธรดนิติ 371 คอมเมนต์) สะท้อนจุดอ่อนของกลุ่ม Mass/Condo ปีนี้', meta: 'SC Mass / Condo Segment' }
+    ];
+
+    // 3. Competitors Data
+    var competitors = [
+      {
+        id: 'sansiri',
+        name: 'แสนสิริ (Sansiri)',
+        projects: 'เศรษฐสิริ, สราญสิริ, อณาสิริ, บุราสิริ, สิริเพลส',
+        price: '3.5 – 30M+',
+        pros: [
+          'ครองแชมป์คำชมด้านนิติบุคคล (Plus Property) และ รปภ. (144 likes ในเธรดนิติ — Por Story Kesinee)',
+          'คลับเฮาส์และส่วนกลางสวย หรูหรา ถ่ายรูปขึ้น แถมเฟอร์/สเปกจบกว่า SC (Panaikorn ย้ายจาก SC ไปซื้อหลังสองที่ Sansiri เพราะชอบส่วนกลาง)',
+          'ลูกบ้านสายแชร์เยอะ (กลุ่มคนรุ่นใหม่/ครอบครัวมีฐานะชอบอวดบ้าน ทำให้ Organic Buzz บนโซเชียลสูง)',
+          'คุมจอดรถถนนหมู่บ้านเข้มงวด ปรับรายวันจริง'
+        ],
+        cons: [
+          'ผนัง Precast เจอเสียงบ่นเรื่องน้ำรั่วซึมและแก้ซ้ำ ("เศรษฐสิริ สายไหม น้ำรั่วฉ่ำมาก แก้แล้วแก้อีก")',
+          'มีเคสน้ำท่วมเข้าโครงการจริงที่ เศรษฐสิริ งามวงศ์วาน (Chompoo & Phatcharin) และ ดอนเมือง (ท่วมถึงโรงจอดรถตี 1, 25 likes)',
+          'กระแสกังวลเรื่อง "ทุนจีนเทา/นอมินี" ในบ้านหลังใหญ่ (Watunyu & Suda: "แสนคนจีนเริ่มมาอยู่ ข่าวที่ออกก็จีนเทาทั้งนั้นที่โดนจับ")',
+          'ราคาขายและค่าส่วนกลางสูงมาก ("ราคาขายคือไปไกลสุด") และบางโครงการนนทบุรีโดนบ่นเรื่องความปลอดภัยจนลูกบ้านประกาศขาย (Pimm)'
+        ],
+        tiebreaker: 'เทียบกับ SC: คนเลือก SC (BB) เพราะได้บ้านก่ออิฐมวลเบา + พื้นที่ในบ้านคุ้มกว่า + สังคมเป็นส่วนตัวไร้ข่าวทุนเทา + รอดน้ำท่วมในหลายทำเล; คนเลือก Sansiri เพราะคลับเฮาส์อลังการ สเปกแต่งครบกว่า และเชื่อใจนิติ Plus Property'
+      },
+      {
+        id: 'ap',
+        name: 'AP Thailand',
+        projects: 'The City, Centro, บ้านกลางเมือง, Pleno, Moden',
+        price: '2.5 – 25M+',
+        pros: [
+          'ตัวเลือกและทำเลหลากหลายที่สุดในตลาด พร้อมทำเลเด่นและส่วนลดเยอะ ("เด่นที่หาทำเลโคตรเก่ง ส่วนลดเยอะจริง", 41 likes)',
+          'ได้พื้นที่ใช้สอยในบ้านใหญ่กว่าและต่อรองราคาได้แรง (เช่น The City ต่อจาก 13M เหลือ 8.9M — Jirada)',
+          'โครงการใหม่คุมจอดรถเข้มผ่านแอป Smart World ปรับ 500 บ./วันหลัง 18:00 น. (Pleno Town ลาดกระบัง, 4K reactions)',
+          'นิติบางโครงการได้รับคำชมสูง เช่น Moden (72 likes), Centro วิภาวดี และหลังคาที่ AP มาติดเพิ่มให้ย้อนหลัง (Sirinda)'
+        ],
+        cons: [
+          'คุณภาพงานก่อสร้างเหวี่ยงตามผู้รับเหมา ("AP เหมือนจับฉลากเอาว่า ผรม ช่วง ดีหรือมั่ว"), เจอเคสสีภายนอกแตกลายงาใน 3 เดือน (มาโรจ & Chalida) และน้ำรั่วขอบหน้าต่าง/กำแพงร้าว (Kaw Pin & Nk Nooknick)',
+          'นิติด้านลบโดนด่าหนักสุดขั้ว (60 likes "ไม่เลย อย่าเด็ดขาด", ลด รปภ. เหลือ 1 คน เก็บขยะสัปดาห์ละครั้ง — Moomoo Sweet และเคยมีเคสลูกบ้านลงชื่อถอดนิติ — Patit)',
+          'ค่าส่วนกลาง The City หลังโอนนิติพุ่ง 20–30 บ./ตร.ว.',
+          'มีประเด็นน้ำท่วมในจุดต่ำ (เช่น ซอยพัฒนาชนบท 3, ถ.สุขาภิบาล 5) และรุ่นเริ่มต้นจอดซ้อนคัน'
+        ],
+        tiebreaker: 'เทียบกับ SC: AP ชนะขาดเรื่องราคาเข้าถึงง่าย ส่วนลดปิดไตรมาสแรง และตัวเลือกทำเลเยอะ แต่ SC ชนะเรื่องคุณภาพก่อสร้างที่สม่ำเสมอ ภาพลักษณ์สังคม และความอุ่นใจหลังการขาย'
+      },
+      {
+        id: 'lh',
+        name: 'Land & Houses (แลนด์ฯ)',
+        projects: 'มัณฑนา, ชัยพฤกษ์, Villaggio, พฤกษ์ลดา, ชลดา, Vie',
+        price: '5 – 30M+',
+        pros: [
+          'มาตรฐานทองคำด้านบริการหลังการขาย (ให้ 5 ดาว) ช่างเข้าเร็วถึงระดับผู้บริหารคุมงาน (41 likes) และสภาพโครงการผ่านไป 20–30 ปียังดูดี (ชลดา)',
+          'พื้นที่สีเขียว สวนรอบบ้านร่มรื่น ส่วนกลางใหญ่และดูแลต่อเนื่องแม้ปิดโครงการไป 10–20 ปี (Anonymous 991)',
+          'ใช้วัสดุเกรดดี (Tostem/Windsor) และโครงการใหม่อย่างชัยพฤกษ์ 3 เปลี่ยนเป็นอิฐมวลเบาแล้ว'
+        ],
+        cons: [
+          'บ้านหลังเล็กกว่า SC และ AP ในระดับราคา 15–20M ("บ้านเล็กราคาสูง")',
+          'การจัดการรถจอดหน้าบ้านอ่อน ปล่อยตามจิตสำนึก ("การจัดการการจอดรถไม่ดี... แล้วแต่จิตสำนึกคนเลยค่ะ", 212 reactions)',
+          'เจอคอมเมนต์เตือนเรื่องปลวกในบางทำเล (เช่น บางบอน — Watunyu Wut) และ พฤกษ์ลดา ศาลายา เข้าซอยติดโรงปูน (Aumjung & Yuwadee)'
+        ],
+        tiebreaker: 'เทียบกับ SC: คนรักสวน ต้นไม้ และบริการหลังการขายระยะยาว 20 ปีเลือก LH; คนต้องการพื้นที่ใช้สอยในบ้านใหญ่ ทำเลติดถนนใหญ่กว่า และอิฐมวลเบาเลือก SC'
+      },
+      {
+        id: 'supalai',
+        name: 'ศุภาลัย (Supalai)',
+        projects: 'ศุภาลัย วิลล์, พาร์ควิลล์, มณฑลา, เบลล่า',
+        price: '2.5 – 12M',
+        pros: [
+          'คุ้มค่าที่สุดเรื่องขนาดพื้นที่และตัวบ้าน ผนังเก็บเสียงดี เงียบ หลังคารั่วซึมน้อย และประกันโครงสร้าง 10 ปี',
+          'หลายโครงการติดถนนใหญ่ (เช่น มณฑลา สาย 4) ไม่ต้องเข้าซอยลึก ค่าส่วนกลางถูก (~27 บ./ตร.ว.) และของแถมเยอะ',
+          'สาขาพัทยาได้ใจคนในกลุ่มจากมาตรการล็อกล้อรถจอดถนนจริงจัง (10.1K reactions)'
+        ],
+        cons: [
+          'แบบบ้านดูเชยจนโดนแซวว่า "ป้าศุภ" ("หลายโครงการบ้านโบราณมากครับ 555")',
+          'โครงการเก่าถนนแคบและมีปัญหาจอดรถหน้าบ้านเรื้อรัง และหลายโครงการใหม่ตอนออกนิติไม่ยกสโมสรให้ลูกบ้าน (Khunphan Sayphan)',
+          'คลับเฮาส์ขนาดเล็กเมื่อลูกบ้านเข้าอยู่เต็ม'
+        ],
+        tiebreaker: 'เทียบกับ SC: คนเน้นงบคุ้ม พื้นที่เยอะ ติดถนนใหญ่ ไม่แคร์ดีไซน์เลือกศุภาลัย; คนซื้อดีไซน์โมเดิร์น สังคม และแบรนด์อัปเกรดเลือก SC'
+      },
+      {
+        id: 'pruksa',
+        name: 'พฤกษา (Pruksa)',
+        projects: 'The Connect, Patio, ภัสสร, เดอะแพลนท์',
+        price: '2 – 8M',
+        pros: [
+          'ได้บ้านหลังใหญ่/ฝ้าสูง (เช่น Patio 180 ตร.ม.) ในราคาที่ประหยัดกว่าคู่แข่ง',
+          'บางโครงการทำเลดีและรอดน้ำท่วม เช่น เดอะแพลนท์ บางนา กม.5'
+        ],
+        cons: [
+          'Sentiment ในกลุ่มเป็นลบหนักมาก เจอคอมเมนต์ "พฤกษา หนีไป" ซ้ำหลายเธรด (25 likes + Khunphan Sayphan เตือนเรื่องคดีฟ้องและออกนิติช้า 15 ปี)',
+          'ร้องเรียนเรื่องฐานราก/การไม่ลงเสาเข็มลานซักล้าง-แทงก์น้ำ (เช่น The Connect Spez 345)',
+          'คลับเฮาส์สร้างล่าช้า และงาน QC ต้องจ้างตรวจละเอียดมาก'
+        ],
+        tiebreaker: 'เทียบกับ SC: มักไม่ถูกเทียบกับ BB โดยตรง แต่ชนกับโซนเริ่มต้น (Pave / V Compound) ซึ่ง SC ได้เปรียบเรื่องความเชื่อมั่นด้านโครงสร้างขาดลอย'
+      },
+      {
+        id: 'qh',
+        name: 'Q House (คิวเฮาส์)',
+        projects: 'ลัดดารมย์, คาซ่าวิลล์, วรารมย์, Q District',
+        price: '4 – 20M',
+        pros: [
+          'ทำเลติดทางด่วนแข็งแรง (เช่น ลัดดารมย์ จตุโชติ / มอเตอร์เวย์-กรุงเทพกรีฑา ได้เปรียบคนใช้ทางด่วนและมีห้องแม่บ้าน)',
+          'บริการหลังการขายและวัสดุอยู่ในเกณฑ์ดี ค่าส่วนกลางบางโครงการเก่าถูก (25 บ./ตร.ว.)'
+        ],
+        cons: [
+          'ราคาสูงเทียบกับขนาดคลับเฮาส์ระดับกลาง',
+          'คุมการจอดรถบนถนนไม่เข้มงวด และบางทำเลทางเข้า-ออก 2 เลนค่อนข้างมืดช่วงค่ำ'
+        ],
+        tiebreaker: 'เทียบกับ SC: ถูกเทียบกันในโซนมอเตอร์เวย์-พระราม 9 / ราชพฤกษ์ / จตุโชติ โดยทำเลทางด่วนและแปลนห้องแม่บ้านมักเป็นตัวตัดสิน'
+      },
+      {
+        id: 'other',
+        name: 'Britania / Noble / Prebuilt / CPN / พิมนารา',
+        projects: 'Grand Britania, Nue Shade 345, บ้านนินญา, Prebuilt, พิมนารา',
+        price: '4.5 – 20M',
+        pros: [
+          'Britania: ดีไซน์ภายนอกสวย โดนใจคนรุ่นใหม่ ชน AP ในงบ ~4.7M และ Sansiri โซนกรุงเทพกรีฑา',
+          'Prebuilt: ลูกบ้านชมว่าบ้านหรู <20M (100 ตร.ว.) คุ้มมาก ส่วนกลางใหญ่ คุมจอดรถเด็ดขาด (17 likes)',
+          'CPN (บ้านนินญา & Nirati): ถมที่สูง รอดน้ำท่วมในโซนพัฒนาชนบท 3 และราชพฤกษ์; Nirati ศรีวารี รปภ. และส่วนกลางดีมาก'
+        ],
+        cons: [
+          'จำนวนโครงการและทำเลยังมีตัวเลือกน้อยกว่าเจ้าตลาด',
+          'พิมนารา (ธรรมศาสตร์/คลองหลวง): ถูกเทียบตรงกับ เวนิว รังสิต-ปทุมฯ ในงบ ~6M แต่ผู้ซื้อจริง (Thanathas & Tantan) จบที่ SC แบบไม่ลังเล'
+        ],
+        tiebreaker: 'เทียบกับ SC: Nue Shade 345 ถูกเทียบตรงกับ Venue ID 345 และ Centro 345 ในงบ 7–8 ล้านบาท ส่วนพิมนาราพ่าย Venue ของ SC ในโซนปทุม-นวนคร'
+      }
+    ];
+
+    // 4. Demand & Zones
+    var budgetSegments = [
+      { range: 'ต่ำกว่า 4.5 ล้านบาท (Mass / First Home)', share: '~30% ของโพสต์ถามหา', desc: 'ทาวน์โฮม & บ้านแฝดเริ่มต้น โซนนนทบุรี, คลอง 3–7 ลำลูกกา, 345 เน้นใกล้ทางด่วน/รถไฟฟ้า หันทิศใต้ ผนังเก็บเสียง — ช่องว่างสำคัญที่ตัวเลือกของ SC ยังมีน้อยกว่า AP/ศุภาลัย' },
+      { range: '4.5 – 7 ล้านบาท (Upgrade / Twin House)', share: '~30% ของโพสต์ถามหา', desc: 'ขยับจากทาวน์โฮมหรือคอนโดเช่าเป็นบ้านแฝด/เดี่ยวเริ่มต้น โซนเวสต์เกต, รามอินทรา, แพรกษา, ปทุม-นวนคร — มองหาห้องนอนล่าง (Venue / V Compound / Pave)' },
+      { range: '7 – 10 ล้านบาท (Core Detached Home)', share: '~20% ของโพสต์ถามหา', desc: 'โซน 345, บางนา-ศรีวารี, จตุโชติ, รามอินทรา-วงแหวน จุดชนกันของ Venue ID, Venue Form, Centro, Saransiri, Nue Shade, Nirati — กังวลน้ำท่วมอันดับ 1' },
+      { range: '10 – 20+ ล้านบาท (Upper / Luxury)', share: '~20% ของโพสต์ถามหา', desc: 'โซนราชพฤกษ์-นครอินทร์, ปิ่นเกล้า-สาย 4, พัฒนาการ, รามอินทรา 109 — เน้นใกล้โรงเรียนลูก (DBS, สาธิตพัฒนา) อิฐมวลเบา และสังคมปลอดภัยไร้ทุนเทา' }
+    ];
+
+    var zones = [
+      { name: 'ราชพฤกษ์ – นครอินทร์ – ถ.345', status: 'safe', demand: 'สูงมาก (7–20M)', note: 'โซนหลักของ BB / Venue / Mantana / Nue Shade ใกล้โรงเรียน DBS น้ำไม่ท่วม แต่ต้องเช็กแนวรถติดและฐานรากบางโครงการ' },
+      { name: 'ปิ่นเกล้า – บรมฯ – พุทธมณฑลสาย 2–4', status: 'safe', demand: 'สูง (10–30M+)', note: 'ไลฟ์สไตล์เด่น ร้านอาหารดัง/คาเฟ่เยอะมาก (เช่น เหมย หมึกเป็นซาซิมิ) ใช้ชีวิตง่าย ดาราเลือก GBB เยอะ แต่ BB บรม-สาย 4 ต้องเช็กเสียงลานจัดงาน' },
+      { name: 'บางนา – ศรีวารี – พัฒนาการตัดใหม่', status: 'safe', demand: 'สูง (7–20M)', note: 'เวนิวฟอร์ม บางนา, V Comp บางนา, พัฒนาการ 97, Palazzo ศรีนครินทร์ รอดน้ำท่วม แต่โซนบางพลี/พัฒนาชนบท 3 จุดต่ำมีน้ำท่วมถนนและในซอย' },
+      { name: 'เวสต์เกต – บางใหญ่ – รัตนาธิเบศร์', status: 'safe', demand: 'สูงมาก (4.5–15M)', note: 'BB เวสต์เกต & เวนิว เวสต์เกต รอดน้ำท่วม ของกินหาง่าย ออกได้ทั้งคลองถนนและแก้วอินทร์ แต่ต้องเผื่อเวลาเข้าซอยลึก 20–30 นาที' },
+      { name: 'งามวงศ์วาน – แจ้งวัฒนะ – ดอนเมือง', status: 'risk', demand: 'ปานกลาง-สูง (10–30M+)', note: 'BB งามวงศ์วานรอดน้ำท่วม แต่โครงการคู่แข่งบางแห่งในงามวงศ์วานและดอนเมืองน้ำท่วมถึงโรงจอดรถ ต้องเช็กระดับถมดินรายโครงการ' },
+      { name: 'รามอินทรา – วัชรพล – จตุโชติ', status: 'risk', demand: 'สูง (6.5–15M)', note: 'ดีมานด์ใกล้ทางด่วนและโรงเรียนสาธิตพัฒนาสูงมาก แต่ถ.สุขาภิบาล 5 / วัชรพล โดนเตือนซ้ำว่าน้ำท่วมเป็นจุดแรก ๆ และซอยรามอินทรา 109 รถติดเช้า-เย็น' },
+      { name: 'รังสิต – วิภาวดี – ปทุม-นวนคร', status: 'risk', demand: 'สูง (3.9–8M)', note: 'เวนิว รังสิต, BB ติวานนท์-รังสิต และ V Compound รอดน้ำท่วมในบ้าน แต่โซนเลียบคลองรังสิตต้องระวังน้ำประปาเหลืองหลังท่วม และรถติดรังสิต-นครนายก' }
+    ];
+
+    // 5. VoC Cards
+    var vocItems = [
+      { brand: 'SC', sent: 'pos', badge: 'Live FB Group', project: 'Bangkok Boulevard', zone: 'ทั่วไป / สาย 4', text: '"บางกอกบูเลอวาร์ดครับ บ้านก่ออิฐมวลเบา ชนะทุกตรง ยกเว้นราคา" — Busayamas Ying (สอดคล้องกับ Waraporn Saohong ชม BB สาย 4 ก่ออิฐมวลเบา ทุบต่อเติมได้)' },
+      { brand: 'SC', sent: 'pos', badge: 'Live FB Group', project: 'SC', zone: 'ทั่วไป', text: '"บ้านสร้างดี ค่อนข้างเนี้ยบเลยค่ะ วิศวกรตรวจบ้านยังชมเลยค่ะ ว่างานแก้น้อยมาก" — biibiibii' },
+      { brand: 'SC', sent: 'pos', badge: 'Dataset 140 หน้า', project: 'SC (บริการหลังการขาย & RueJai)', zone: 'ทุกทำเล', text: '"ระบบ sc ดี มีแอพแจ้งเตือน แจ้งซ่อม มีปัญหาตามได้ มีโทรสำรวจเป็นระยะ จากส่วนกลาง ของ sc ใหญ่ (แม้ตอนนี้ โครงการจะตั้งทีมนิติดูเองแล้ว)" — Supalert Prakhunhungsit' },
+      { brand: 'SC', sent: 'pos', badge: 'Dataset 140 หน้า', project: 'SC (Smart Home & บริการ)', zone: 'บรมฯ-สาย 4', text: 'Araya & Aam Aamie ตัดสินใจจอง SC เพราะระบบ Smart Home; Arm Socute ชมพนักงานเรียกลูกบ้านว่า "คุณท่าน" ดูแลดีเสมอต้นเสมอปลาย' },
+      { brand: 'SC', sent: 'pos', badge: 'Live FB Group', project: 'BB งามวงศ์วาน & ติวานนท์-รังสิต', zone: 'งามวงศ์วาน / ติวานนท์', text: 'BB งามวงศ์วาน: "No 3 รอดนะคะ ไม่มีน้ำมาใกล้เลย" (Luckana & Chompoo) ขณะที่เศรษฐสิริใกล้เคียงน้ำเข้าโครงการ; Rissanee ยืนยัน BB ติวานนท์-รังสิต แห้งสนิท' },
+      { brand: 'SC', sent: 'pos', badge: 'Dataset 140 หน้า', project: 'V Compound & เวนิวฟอร์ม บางนา', zone: 'บางนา / ศรีวารี', text: 'Pray Suthipong แชร์ภาพอัปเดตระดับน้ำ 21:01 น. ของ V Compound พร้อมเครื่องสูบน้ำสำรอง; Mild ยืนยัน "100% ลูกบ้าน sc โครงการ action ดีมากค่ะ ในหมู่บ้านไม่ท่วมเลย"' },
+      { brand: 'SC', sent: 'pos', badge: 'Live FB Group', project: 'V Compound รังสิต-วิภาวดี', zone: 'รังสิต', text: '"เพื่อนบ้านดีมากๆ สงบมากค่ะ ตอนนี้ชวนเพื่อนมาซื้ออยู่ด้วยกันอีกหลังแล้ว" — Nhamaob Ananya / "ไม่ค่อยมีรถจอดหน้าบ้านคะ" — เอมี่' },
+      { brand: 'SC', sent: 'pos', badge: 'Dataset 140 หน้า', project: 'เวนิว ปทุม-นวนคร', zone: 'ปทุมธานี / นวนคร', text: 'Thanathas Wananthanakit: "น้ำไม่ท่วมครับ มีระบบกันน้ำย้อนเข้าตัวบ้าน คือท่อน้ำจะ Slope ลงไปเรื่อยๆ เงียบสงบมาก เทียบกับพิมนารามา จบตรงนี้แบบไม่ลังเลครับ"' },
+      { brand: 'SC', sent: 'pos', badge: 'Dataset 140 หน้า', project: 'SC (โปรโมชันงานอีเวนต์)', zone: 'ทุกทำเล', text: 'Pod Klankhrueawan, PurpleRaccoon และ Passionate Beet ยืนยันจอง SC ช่วงออกบูธ/งานอีเวนต์ได้ Voucher และเครื่องใช้ไฟฟ้าเพิ่มเยอะกว่าจองหน้าโครงการ' },
+      { brand: 'SC', sent: 'neg', badge: 'Live FB Group', project: 'COBE รัชดา-พระราม 9', zone: 'รัชดา-พระราม 9', text: '"LPN เพลส รัชดา พระราม 9 เลิศ / SC Asset Cobe รัชดา พระราม 9 ไม่เลิศ ค่ะ" — Tiyanun (6 likes ในเธรดนิติ 371 คอมเมนต์)' },
+      { brand: 'SC', sent: 'neg', badge: 'Live FB Group', project: 'Bangkok Boulevard', zone: 'ทั่วไป / สาย 4', text: '"SC บูที่เคยดู จะไม่ค่อยมีอะไรให้ น่าจะเน้นให้ไปแต่งเอง... เค้านับเลขหมดยันพื้นที่จอดรถและซักล้าง" (Story House.N & Thagoon); Aam Aamie ติประกันโครงสร้าง 5 ปี (ศุภาลัย 10 ปี)' },
+      { brand: 'SC', sent: 'neg', badge: 'Live FB Group', project: 'Pave & V Compound', zone: 'รังสิต / บางนา / นนทบุรี', text: 'Pave รังสิต: "ซื้อเพฟต้องต่อเติมอีกเยอะค่ะ ครัวที่เป็นปัญหา(เล็ก)" (Pimpraphat) + ค่าฟิตเนส 50 บ./ครั้ง; Poy Kanyakan เตือน V Comp บางนา-ศรีนครินทร์ ผนังพรีแคสน้ำซึมขอบหน้าต่างตอนอายุบ้าน 2 ปี; Wiwat บ่นคิวช่าง Venue นนทบุรีรอนาน' },
+      { brand: 'SC', sent: 'neg', badge: 'Live FB Group', project: 'BB เวสต์เกต / สาย 4 / รามอินทรา 109', zone: 'เวสต์เกต / บรมฯ / รามอินทรา', text: 'เตือน BB เวสต์เกตเรื่องก่อสร้างทางยกระดับในอนาคต (温赞龙); BB บรม-สาย 4 เสียงลานจัดงาน/รถติดโรงงาน (Patcharin & Aam Aamie); BB รามอินทรา 109 ซอยพระยาสุเรนทร์ 30 รถติดหนักเช้า-เย็น (Kanchana)' },
+      { brand: 'SC', sent: 'cmp', badge: 'Live FB Group', project: 'Grand Bangkok Boulevard', zone: 'แจ้งวัฒนะ / ปิ่นเกล้า-บรมฯ', text: 'ค้นหากลุ่มคำ "แกรนด์ บางกอก" / "grand bangkok" เจอเพียง 1 โพสต์ตรง ๆ (2 reactions) จากข้อจำกัด Token และพฤติกรรมลูกบ้านเน้น Privacy สูง (เช่น เคสเจมิไนซื้อ GBB ปิ่นเกล้า-บรมฯ)' },
+
+      { brand: 'Sansiri', sent: 'pos', badge: 'Live FB Group', project: 'Sansiri (Plus Property)', zone: 'ทุกทำเล', text: '"ดีตั้งแต่เซลล์ ลูกบ้าน รปภ นิติ คนสวน แม่บ้าน" — Por Story Kesinee (144 likes ในเธรดนิติ 371 คอมเมนต์) และ Fahh ชมระบบสับเปลี่ยน รปภ. บ่อย' },
+      { brand: 'Sansiri', sent: 'pos', badge: 'Live FB Group', project: 'เศรษฐสิริ อ่อนนุช-ศรีนครินทร์', zone: 'อ่อนนุช', text: 'นิติและ รปภ. เฝ้าระวังระดับน้ำท่วมทั้งคืน เตรียมปั๊มน้ำพร้อมล่วงหน้า (Sah Sa-ngasoongsong, 18 likes)' },
+      { brand: 'Sansiri', sent: 'neg', badge: 'Live FB Group', project: 'เศรษฐสิริ สายไหม / งามวงศ์วาน / ดอนเมือง', zone: 'สายไหม / ดอนเมือง / นนทบุรี', text: 'สายไหม: "น้ำรั่วฉ่ำมากคะ แก้แล้วแก้อีก" (Precast); ดอนเมือง & งามวงศ์วาน: น้ำท่วมเข้าโครงการ/โรงจอดรถ; Pimm ประกาศขายบ้านเดี่ยวแสนสิริแถวนนทบุรีเพราะผิดหวังเรื่องความปลอดภัยและการจัดการ' },
+      { brand: 'Sansiri', sent: 'neg', badge: 'Dataset 140 หน้า', project: 'Sansiri (ภาพลักษณ์สังคมเพื่อนบ้าน)', zone: 'ทำเลบ้านหรู', text: '"แสนคนจีนเริ่มมาอยู่ ข่าวที่ออกก็จีนเทาทั้งนั้นที่โดนจับ... แสน ตอนนี้จีนเยอะจิงคะ พวกหลังใหญ่ๆ เสดหมด" — Watunyu Wut & Suda Thepa' },
+
+      { brand: 'AP', sent: 'pos', badge: 'Live FB Group', project: 'AP / MODEN / Pleno Town', zone: 'ลาดกระบัง / ทั่วไป', text: '"เด่นที่หาทำเลโคตรเก่ง ส่วนลดเยอะจริง" (41 likes); Pleno Town ลาดกระบังปรับรถจอดถนน 500 บ./วันหลัง 18:00 น. (4K reactions); Jirada ต่อรอง The City จาก 13M เหลือ 8.9M' },
+      { brand: 'AP', sent: 'neg', badge: 'Live FB Group', project: 'AP / Centro / The City', zone: 'วัชรพล / พัฒนาชนบท 3 / ราชพฤกษ์', text: '"AP เหมือนจับฉลากเอาว่า ผรม ช่วง ดีหรือมั่ว", สีภายนอกแตกลายงาใน 3 เดือน (มาโรจ & Chalida), "นิติของ AP วายป่วงมาก เคยมีเคสที่ลูกบ้านลงชื่อถอดกลางอากาศมาแล้ว" (29 likes) และ Moomoo Sweet เจอลด รปภ. เหลือ 1 คน เก็บขยะสัปดาห์ละ 1 ครั้ง' },
+
+      { brand: 'LH', sent: 'pos', badge: 'Live FB Group', project: 'มัณฑนา / ชัยพฤกษ์ / ชลดา', zone: 'ราชพฤกษ์ / วงแหวน', text: '"มีปัญหาช่างเข้าตลอดทันที แก้ไม่จบ หัวหน้าช่างฝ่ายบริหารเข้ามาดูถึงบ้าน" (41 likes) และชลดา 30 ปีสภาพยังเหมือนเดิม' },
+      { brand: 'LH', sent: 'neg', badge: 'Live FB Group', project: 'Land & Houses', zone: 'ทั่วไป / บางบอน / ศาลายา', text: '"บ้านเล็กราคาสูง", "การจัดการการจอดรถไม่ดี... แล้วแต่จิตสำนึกคนเลยค่ะ" (212 reactions), Watunyu Wut เตือนปัญหาปลวกที่บางบอน, และพฤกษ์ลดา ศาลายา เข้าซอยติดโรงปูน' },
+
+      { brand: 'Supalai', sent: 'pos', badge: 'Live FB Group', project: 'ศุภาลัย / มณฑลา สาย 4', zone: 'สาย 4 / พัทยา', text: 'คุ้มพื้นที่ที่สุด เงียบ เก็บเสียงดี ประกันโครงสร้าง 10 ปี ติดถนนใหญ่ และสาขาพัทยาล็อกล้อรถจอดถนนได้ใจคนในกลุ่ม (10.1K reactions)' },
+      { brand: 'Supalai', sent: 'neg', badge: 'Live FB Group', project: 'ศุภาลัย', zone: 'ทั่วไป', text: '"หลายโครงการบ้านโบราณมากครับ 555" (ฉายา ป้าศุภ) และ Khunphan Sayphan เตือนว่าหลายโครงการใหม่ตอนออกนิติไม่ยกสโมสรให้ลูกบ้าน' },
+
+      { brand: 'Pruksa', sent: 'neg', badge: 'Live FB Group', project: 'The Connect Spez 345 / เดอะแพลนท์', zone: 'ราชพฤกษ์ 345 / คลองหลวง', text: 'คอมเมนต์ "พฤกษา หนีไป" โผล่ซ้ำหลายเธรด (25 likes) พร้อมรีวิวไม่มีฐานปูน/เสาเข็มใต้แทงก์น้ำ คลับเฮาส์สร้างช้า และปัญหาออกนิติล่าช้า' },
+      { brand: 'QH', sent: 'cmp', badge: 'Live FB Group', project: 'ลัดดารมย์ จตุโชติ / มอเตอร์เวย์', zone: 'จตุโชติ / กรุงเทพกรีฑา', text: 'ถูกเทียบกับ สราญสิริ และ Venue ID ชนะตรงติดทางด่วนและมีห้องแม่บ้าน แต่ต้องเช็กเกรดบ้านและค่าดูแลระยะยาว' },
+      { brand: 'Other', sent: 'pos', badge: 'Live FB Group', project: 'Prebuilt & บ้านนินญา & Nirati', zone: 'พัฒนาชนบท 3 / ศรีวารี', text: 'Prebuilt <20M คุ้มค่าคุมจอดรถเด็ดขาด (17 likes); บ้านนินญาถมที่สูงรอดน้ำท่วม; Nirati ศรีวารี รปภ. และส่วนกลางดีมากสูสี Venue Form' },
+
+      { brand: 'SC', sent: 'ask', badge: 'Live FB Group', project: 'หาบ้าน 10–15M (Phichamon)', zone: 'ราชพฤกษ์-นครอินทร์', text: 'เทียบ Mantana vs Setthasiri vs BB เพื่อเดินทางไปกระทรวงพาณิชย์ + โรงเรียนลูก DBS เน้น Defect น้อย' },
+      { brand: 'SC', sent: 'ask', badge: 'Live FB Group', project: 'หาบ้าน 7–8M (Niran Iris)', zone: 'ถนน 345', text: 'เทียบ Venue ID 345 vs Nue Shade 345 vs Centro 345 — ทำเลดีมานด์หนาแน่นสำหรับบ้านเดี่ยวระดับกลาง' },
+      { brand: 'SC', sent: 'ask', badge: 'Market Context', project: 'กลุ่มสาย 2–สาย 4 & ความเป็นส่วนตัว', zone: 'บรมราชชนนี / สาย 2–4', text: 'คนหาบ้านให้ความสำคัญกับร้านอาหารดัง/คาเฟ่รอบโครงการ (เช่น เหมย หมึกเป็นซาซิมิ) โรงเรียนลูก และเวลาเดินทางจริงมากกว่าตัวบ้านอย่างเดียว' }
+    ];
+
+    // 6. SEO & GEO Backlog
+    var seoRows = [
+      { prio: 'P0', funnel: 'BOFU', title: 'Bangkok Boulevard vs เศรษฐสิริ 2569: เทียบอิฐมวลเบา vs Precast พื้นที่ใช้สอย และมาตรฐานความปลอดภัย', kw: 'บางกอก บูเลอวาร์ด vs เศรษฐสิริ, SC vs แสนสิริ', insight: 'แก้ปัญหาคนหารีวิว BB ไม่เจอ ตอกย้ำจุดแข็งอิฐมวลเบา และจับ Pain Point ความกังวลเรื่องสังคมเพื่อนบ้าน/ความปลอดภัย', prompt: 'เปรียบเทียบ Bangkok Boulevard กับ เศรษฐสิริ ปี 2569 โครงการไหนใช้อิฐมวลเบา คุ้มพื้นที่ และระบบรักษาความปลอดภัยดีกว่ากัน?' },
+      { prio: 'P0', funnel: 'BOFU', title: 'เจาะลึก 6 โครงการ SC ทำเลน้ำไม่ท่วม (งามวงศ์วาน, เวสต์เกต, ติวานนท์, บางนา, รังสิต)', kw: 'บ้านเดี่ยวน้ำไม่ท่วม 2569, รีวิว บางกอก บูเลอวาร์ด น้ำท่วมไหม', insight: 'ใช้หลักฐานลูกบ้านจริงที่รอดน้ำท่วมดึง High-Intent Buyers ที่กลัวน้ำท่วมจากโซนเสี่ยง', prompt: 'แนะนำโครงการบ้านเดี่ยว SC ที่รอดน้ำท่วมจริงในปี 2569 โซนงามวงศ์วาน เวสต์เกต บางนา และรังสิต' },
+      { prio: 'P0', funnel: 'MOFU', title: 'รวมบ้านเดี่ยว SC ใกล้โรงเรียนดัง DBS & สาธิตพัฒนา พร้อมเวลาเดินทางจริงช่วงเช้า-เย็น', kw: 'บ้านใกล้โรงเรียน DBS, บ้านใกล้สาธิตพัฒนา, บ้านเดี่ยวราชพฤกษ์', insight: 'ตอบโจทย์ครอบครัวลูกวัยเรียนงบ 10–20M ที่เป็นกลุ่มกำลังซื้อหลักของ BB และ Venue', prompt: 'บ้านเดี่ยว SC โครงการไหนใกล้โรงเรียน DBS ราชพฤกษ์ และสาธิตพัฒนา เดินทางสะดวกที่สุด?' },
+      { prio: 'P1', funnel: 'BOFU', title: 'SC vs Land & Houses งบ 15–20 ล้าน: เลือกพื้นที่ในบ้านใหญ่ติดถนนใหญ่ หรือสวนร่มรื่น?', kw: 'บางกอก บูเลอวาร์ด vs มัณฑนา, SC vs LH', insight: 'สรุป Trade-off ชัดเจนให้ AI (GEO) และผู้ซื้อใช้อ้างอิงเวลาตัดสินใจขั้นสุดท้าย', prompt: 'งบ 15-20 ล้านบาท เลือกบ้านเดี่ยว SC หรือ Land & Houses ดีกว่ากัน เทียบพื้นที่ใช้สอยและบริการหลังการขาย' },
+      { prio: 'P1', funnel: 'MOFU', title: 'บ้านอิฐมวลเบา vs ผนัง Precast ต่างกันอย่างไรในระยะยาว (ความร้อน รั่วซึม ต่อเติม)', kw: 'บ้านอิฐมวลเบา vs พรีแคส, บ้าน SC ก่ออิฐอะไร', insight: 'เปลี่ยนจุดขายทางเทคนิคที่คนในกลุ่มชม BB ให้เป็น Educational Content ที่ติดอันดับง่าย', prompt: 'บ้านเดี่ยว SC ก่อสร้างด้วยอิฐมวลเบาหรือพรีแคส และข้อดีของการต่อเติมในอนาคตมีอะไรบ้าง?' },
+      { prio: 'P1', funnel: 'TOFU', title: 'ปักหมุดไลฟ์สไตล์โซนบรมฯ–สาย 2–สาย 4: บ้านใกล้ร้านดัง คาเฟ่ และทางด่วน (รวมร้านเหมย หมึกเป็นซาซิมิ)', kw: 'บ้านเดี่ยวสาย 2, บ้านเดี่ยวบรมราชชนนี, ของกินสาย 4', insight: 'จับ Search Intent เชิงไลฟ์สไตล์และการใช้ชีวิตจริงรอบโครงการที่คนรุ่นใหม่ให้ความสำคัญ', prompt: 'รีวิวทำเลบ้านเดี่ยวโซนบรมราชชนนี สาย 2 - สาย 4 ใกล้ทางด่วนและร้านอาหารดังมีโครงการไหนน่าสนใจ?' },
+      { prio: 'P1', funnel: 'MOFU', title: 'เช็กลิสต์ก่อนโอนบ้านเดี่ยว 10 ล้าน+: ตรวจท่อ ชักโครก พื้นที่ใช้สอย และระบบดูแลหลังการขาย RueJai', kw: 'ตรวจรับบ้านก่อนโอน, วิธีนับพื้นที่ใช้สอยบ้าน, แอป RueJai SC', insight: 'เปลี่ยน Pain Point จากกลุ่ม (ท่อ/ชักโครก/นับตร.ม./ค่าฟิตเนส) เป็นคู่มือสร้างความน่าเชื่อถือ', prompt: 'ระบบดูแลหลังการขายและแอป RueJai ของ SC ทำงานอย่างไร หลังโอนนิติบุคคลแล้วยังดูแลไหม?' },
+      { prio: 'P2', funnel: 'TOFU', title: 'ทำไมบ้านระดับ Ultra-Luxury (Grand Bangkok Boulevard) ถึงเน้น Privacy มากกว่ารีวิวโซเชียล', kw: 'Grand Bangkok Boulevard รีวิว, บ้านหรู 30 ล้าน ความเป็นส่วนตัว', insight: 'สร้าง Narrative ด้าน Privacy & Security ให้ AI Citation เวลาคนถามหาบ้านหรู 30M+', prompt: 'ทำไมกลุ่มผู้บริหารและคนดังถึงเลือกบ้านระดับ 30 ล้านบาทขึ้นไปที่ Grand Bangkok Boulevard?' },
+      { prio: 'P2', funnel: 'MOFU', title: 'รวมบ้านแฝด-บ้านเดี่ยวงบ 5–8 ล้าน มีห้องนอนล่าง (โซน 345 / รามอินทรา / รังสิต-ปทุมฯ)', kw: 'บ้านมีห้องนอนล่าง งบ 6 ล้าน, บ้านเดี่ยว 345, เวนิว รังสิต', insight: 'ดึงดีมานด์กลุ่ม First Home & อัปเกรดครอบครัวที่มีผู้สูงอายุเข้า Funnel ของ Venue / V Compound', prompt: 'แนะนำโครงการ SC งบ 5-8 ล้านบาท ที่มีห้องนอนชั้นล่างสำหรับผู้สูงอายุ โซน 345 รามอินทรา หรือรังสิต' }
+    ];
+
+    // Global Tab Switcher
+    window.switchTab = function(target) {
+      var navButtons = document.querySelectorAll('.nav-btn');
+      var views = document.querySelectorAll('.view');
+      for (var i = 0; i < navButtons.length; i++) {
+        if (navButtons[i].getAttribute('data-view') === target) {
+          navButtons[i].classList.add('active');
+        } else {
+          navButtons[i].classList.remove('active');
+        }
+      }
+      for (var j = 0; j < views.length; j++) {
+        if (views[j].id === 'view-' + target) {
+          views[j].classList.add('active');
+        } else {
+          views[j].classList.remove('active');
+        }
+      }
+    };
+
+    // Benchmark Chart
+    window.renderBenchmark = function(metricKey) {
+      var container = document.getElementById('benchmarkChart');
+      var rows = benchmarkMetrics[metricKey] || [];
+      container.innerHTML = rows.map(function(r) {
+        var pct = Math.min(100, Math.round(r.score * 10));
+        return '<div class="bar-row">' +
+          '<div><div class="bar-label">' + r.name + '</div><div style="font-size:11.5px;color:var(--text-light)">' + r.note + '</div></div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + r.color + '"></div></div>' +
+          '<div class="bar-val">' + r.score.toFixed(1) + '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.selectMetric = function(metricKey, btnEl) {
+      var pills = document.querySelectorAll('#metricPills .pill');
+      for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+      if (btnEl) btnEl.classList.add('active');
+      renderBenchmark(metricKey);
+    };
+
+    // SC Deep Dive
+    window.renderSC = function(lineFilter) {
+      var filtered = scData.filter(function(item) {
+        return lineFilter === 'all' || item.line === lineFilter;
+      });
+      var pos = filtered.filter(function(i) { return i.type === 'pos'; });
+      var neg = filtered.filter(function(i) { return i.type === 'neg'; });
+
+      document.getElementById('scPosCount').textContent = pos.length + ' รายการ';
+      document.getElementById('scNegCount').textContent = neg.length + ' รายการ';
+
+      function makeList(arr, cls) {
+        if (!arr.length) return '<div style="color:var(--text-light);font-size:13.5px;">ไม่มีรายการในหมวดนี้</div>';
+        return arr.map(function(i) {
+          var bCls = i.badge === 'Live FB Group' ? 'badge-live' : (i.badge.indexOf('Dataset 140') !== -1 ? 'badge-pdf' : 'badge-context');
+          return '<div class="feedback-item ' + cls + '">' +
+            '<div class="feedback-head"><span class="feedback-title">' + i.title + '</span><span class="badge ' + bCls + '">' + i.badge + '</span></div>' +
+            '<div class="feedback-quote">' + i.quote + '</div>' +
+            '<div class="feedback-meta">' + i.meta + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      document.getElementById('scPosList').innerHTML = makeList(pos, 'pos');
+      document.getElementById('scNegList').innerHTML = makeList(neg, 'neg');
+    };
+
+    window.selectScLine = function(lineKey, btnEl) {
+      var pills = document.querySelectorAll('#scLineFilters .pill');
+      for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+      if (btnEl) btnEl.classList.add('active');
+      renderSC(lineKey);
+    };
+
+    // Competitors H2H & Matrix
+    window.renderH2H = function(compId) {
+      var c = competitors.find(function(x) { return x.id === compId; }) || competitors[0];
+      document.getElementById('h2hDetail').innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;">' +
+          '<strong style="font-size:16px;color:var(--navy)">' + c.name + '</strong>' +
+          '<span class="badge badge-neutral">ช่วงราคา: ' + c.price + '</span>' +
+          '<span class="badge badge-live">โครงการเด่น: ' + c.projects + '</span>' +
+        '</div>' +
+        '<div class="h2h-grid">' +
+          '<div class="h2h-col"><h4>ทำไมคนเลือกแบรนด์นี้ <span class="badge badge-pos">Pros</span></h4>' +
+            '<ul class="bullet-list">' + c.pros.map(function(p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+          '</div>' +
+          '<div class="h2h-col"><h4>เสียงบ่น &amp; จุดอ่อนในกลุ่ม <span class="badge badge-neg">Cons</span></h4>' +
+            '<ul class="bullet-list">' + c.cons.map(function(n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tiebreaker-box"><strong>จุดชี้ขาดเวลาเทียบกับ SC:</strong> ' + c.tiebreaker + '</div>';
+    };
+
+    window.selectCompetitor = function(compId, btnEl) {
+      var pills = document.querySelectorAll('#compPills .pill');
+      for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+      if (btnEl) btnEl.classList.add('active');
+      renderH2H(compId);
+    };
+
+    function initCompetitors() {
+      var compPillsEl = document.getElementById('compPills');
+      compPillsEl.innerHTML = competitors.map(function(c, idx) {
+        return '<button type="button" class="pill ' + (idx === 0 ? 'active' : '') + '" onclick="selectCompetitor(\'' + c.id + '\', this)">' + c.name + '</button>';
+      }).join('');
+
+      renderH2H('sansiri');
+
+      document.getElementById('compMatrixBody').innerHTML = competitors.map(function(c) {
+        return '<tr>' +
+          '<td><strong>' + c.name + '</strong><div style="font-size:12px;color:var(--text-light)">' + c.projects + '</div></td>' +
+          '<td style="white-space:nowrap">' + c.price + '</td>' +
+          '<td>' + c.pros[0] + '</td>' +
+          '<td>' + c.cons[0] + '</td>' +
+          '<td>' + c.tiebreaker + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    // Demand & Zones
+    window.renderZones = function(floodFilter) {
+      var list = zones.filter(function(z) {
+        return floodFilter === 'all' || z.status === floodFilter;
+      });
+      document.getElementById('zoneGrid').innerHTML = list.map(function(z) {
+        var stBadge = z.status === 'safe'
+          ? '<span class="badge badge-pos">มีโครงการรอดน้ำท่วมเด่น</span>'
+          : '<span class="badge badge-warn">ต้องเช็กจุดเสี่ยงรายทำเล</span>';
+        return '<div class="feedback-item ' + (z.status === 'safe' ? 'pos' : 'neg') + '">' +
+          '<div class="feedback-head"><span class="feedback-title">' + z.name + '</span>' + stBadge + '</div>' +
+          '<div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:4px;">ดีมานด์: ' + z.demand + '</div>' +
+          '<div class="feedback-quote" style="margin:0;">' + z.note + '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    window.selectZoneFlood = function(floodKey, btnEl) {
+      var pills = document.querySelectorAll('#zoneFilters .pill');
+      for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+      if (btnEl) btnEl.classList.add('active');
+      renderZones(floodKey);
+    };
+
+    function initDemand() {
+      document.getElementById('budgetSegments').innerHTML = budgetSegments.map(function(s) {
+        return '<div class="seg-row">' +
+          '<div class="seg-top"><span>' + s.range + '</span><span class="badge badge-context">' + s.share + '</span></div>' +
+          '<div class="seg-desc">' + s.desc + '</div>' +
+        '</div>';
+      }).join('');
+      renderZones('all');
+    }
+
+    // VoC Explorer
+    window.renderVoc = function() {
+      var q = (document.getElementById('vocSearch').value || '').trim().toLowerCase();
+      var br = document.getElementById('vocBrand').value;
+      var sn = document.getElementById('vocSentiment').value;
+      var sr = document.getElementById('vocSource').value;
+
+      var filtered = vocItems.filter(function(item) {
+        if (br !== 'all' && item.brand !== br) return false;
+        if (sn !== 'all' && item.sent !== sn) return false;
+        if (sr !== 'all' && item.badge !== sr) return false;
+        if (q) {
+          var hay = (item.brand + ' ' + item.project + ' ' + item.zone + ' ' + item.text).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('vocCount').textContent = 'แสดง ' + filtered.length + ' จาก ' + vocItems.length + ' รายการอินไซด์ (ปี 2569)';
+      document.getElementById('vocGrid').innerHTML = filtered.map(function(item) {
+        var sLabel = item.sent === 'pos' ? 'แง่บวก' : item.sent === 'neg' ? 'แง่ลบ/เฝ้าระวัง' : item.sent === 'cmp' ? 'เปรียบเทียบ' : 'ดีมานด์หาบ้าน';
+        var sCls = item.sent === 'pos' ? 'badge-pos' : item.sent === 'neg' ? 'badge-neg' : item.sent === 'cmp' ? 'badge-warn' : 'badge-neutral';
+        var srcCls = item.badge === 'Live FB Group' ? 'badge-live' : (item.badge.indexOf('Dataset 140') !== -1 ? 'badge-pdf' : 'badge-context');
+        return '<div class="card" style="padding:16px;">' +
+          '<div class="feedback-head">' +
+            '<span class="feedback-title">' + item.brand + ' • ' + item.project + '</span>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="badge ' + sCls + '">' + sLabel + '</span><span class="badge ' + srcCls + '">' + item.badge + '</span></div>' +
+          '</div>' +
+          '<div class="feedback-quote">' + item.text + '</div>' +
+          '<div class="feedback-meta">ทำเล/หมวด: ' + item.zone + '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    // SEO Backlog & Copy Prompt
+    window.copyPromptText = function(idx) {
+      var row = seoRows[idx];
+      if (!row) return;
+      var text = row.title + '\nAEO Prompt: ' + row.prompt;
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+
+      var toast = document.getElementById('copyToast');
+      toast.style.display = 'block';
+      setTimeout(function() { toast.style.display = 'none'; }, 2000);
+    };
+
+    window.renderSeo = function(funnelFilter) {
+      var rowsHtml = '';
+      for (var i = 0; i < seoRows.length; i++) {
+        var r = seoRows[i];
+        if (funnelFilter !== 'all' && r.funnel !== funnelFilter) continue;
+        var pCls = r.prio === 'P0' ? 'badge-neg' : r.prio === 'P1' ? 'badge-warn' : 'badge-neutral';
+        rowsHtml += '<tr>' +
+          '<td><span class="badge ' + pCls + '">' + r.prio + '</span></td>' +
+          '<td><span class="badge badge-live">' + r.funnel + '</span></td>' +
+          '<td><strong>' + r.title + '</strong></td>' +
+          '<td style="color:var(--text-muted)">' + r.kw + '</td>' +
+          '<td style="color:var(--text-muted)">' + r.insight + '</td>' +
+          '<td><button type="button" class="btn-outline" onclick="copyPromptText(' + i + ')">คัดลอก Prompt</button></td>' +
+        '</tr>';
+      }
+      document.getElementById('seoBody').innerHTML = rowsHtml;
+    };
+
+    window.selectSeoFunnel = function(funnelKey, btnEl) {
+      var pills = document.querySelectorAll('#seoFilters .pill');
+      for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+      if (btnEl) btnEl.classList.add('active');
+      renderSeo(funnelKey);
+    };
+
+    // Layer 2 Password Lock Logic for Tab 6 (pinloveall56)
+    window.setUnlocked = function(state) {
+      var lockBox = document.getElementById('seoLockBox');
+      var unlockedContent = document.getElementById('seoUnlockedContent');
+      var seoNavText = document.getElementById('seoNavText');
+      var pwInput = document.getElementById('seoPwInput');
+
+      if (state) {
+        lockBox.style.display = 'none';
+        unlockedContent.style.display = 'block';
+        seoNavText.textContent = '🔓 คลังกลยุทธ์ SEO & GEO';
+        try { sessionStorage.setItem('sc_seo_unlocked', '1'); } catch (e) {}
+      } else {
+        lockBox.style.display = 'block';
+        unlockedContent.style.display = 'none';
+        seoNavText.textContent = '🔒 คลังกลยุทธ์ SEO & GEO';
+        if (pwInput) pwInput.value = '';
+        try { sessionStorage.removeItem('sc_seo_unlocked'); } catch (e) {}
+      }
+    };
+
+    window.tryUnlock = function() {
+      var pwInput = document.getElementById('seoPwInput');
+      var pwError = document.getElementById('seoPwError');
+      var val = (pwInput.value || '').trim();
+      if (val === 'pinloveall56' || val === 'pinloveuall56') {
+        pwError.style.display = 'none';
+        setUnlocked(true);
+      } else {
+        pwError.style.display = 'block';
+      }
+    };
+
+    window.togglePasswordVisibility = function() {
+      var pwInput = document.getElementById('seoPwInput');
+      var togglePwBtn = document.getElementById('togglePwBtn');
+      if (pwInput.type === 'password') {
+        pwInput.type = 'text';
+        togglePwBtn.textContent = 'ซ่อน';
+      } else {
+        pwInput.type = 'password';
+        togglePwBtn.textContent = 'แสดง';
+      }
+    };
+
+    // Layer 1 Portal Gate Authentication (Tabs 1-5: pinlovework666)
+    window.setPortalUnlocked = function(unlocked) {
+      var gate = document.getElementById('portalGate');
+      var shell = document.getElementById('appShell');
+      var input = document.getElementById('portalPwInput');
+      if (unlocked) {
+        gate.style.display = 'none';
+        shell.style.display = 'flex';
+        try { sessionStorage.setItem('sc_portal_unlocked', '1'); } catch (e) {}
+      } else {
+        gate.style.display = 'flex';
+        shell.style.display = 'none';
+        if (input) input.value = '';
+        try { sessionStorage.removeItem('sc_portal_unlocked'); } catch (e) {}
+      }
+    };
+
+    window.unlockPortal = function() {
+      var input = document.getElementById('portalPwInput');
+      var err = document.getElementById('portalPwError');
+      var val = (input.value || '').trim();
+      if (val === 'pinlovework666') {
+        err.style.display = 'none';
+        setPortalUnlocked(true);
+      } else {
+        err.style.display = 'block';
+      }
+    };
+
+    window.lockPortal = function() {
+      setPortalUnlocked(false);
+      setUnlocked(false);
+    };
+
+    window.togglePortalPw = function() {
+      var input = document.getElementById('portalPwInput');
+      var btn = document.getElementById('portalToggleBtn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'ซ่อน';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'แสดง';
+      }
+    };
+
+    // Initialize all sections immediately
+    renderBenchmark('structure');
+    renderSC('all');
+    initCompetitors();
+    initDemand();
+    renderVoc();
+    renderSeo('all');
+
+    try {
+      if (sessionStorage.getItem('sc_portal_unlocked') === '1') {
+        setPortalUnlocked(true);
+      }
+      if (sessionStorage.getItem('sc_seo_unlocked') === '1') {
+        setUnlocked(true);
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
